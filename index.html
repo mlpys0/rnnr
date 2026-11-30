@@ -1,928 +1,1254 @@
 <!DOCTYPE html>
-<html lang="ja"><head>
+<html lang="ja">
+<head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#150d13">
+  <meta name="robots" content="noindex,nofollow,noimageindex">
+  <title>四人の飼育。逃げ場なし｜REN PRIVATE ROOM</title>
+  
+<!-- URL共有時のサムネイル -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="四人の飼育。逃げ場なし">
+<meta property="og:description" content="東雲 蓮｜REN PRIVATE ROOM">
+<meta property="og:image" content="https://mlpys0.github.io/rnnr/game/ogp.png">
+<meta property="og:url" content="https://mlpys0.github.io/rnnr/game/">
 
-  <!-- 検索エンジンに載せない -->
-  <meta name="robots" content="noindex, nofollow, noimageindex">
-
-  <title>rnnr</title>
-
-<meta property="og:image" content="https://mlpys0.github.io/rnnr/images/ogp.png">
-
-<meta property="og:image:secure_url" content="https://mlpys0.github.io/rnnr/images/ogp.png">
-
-<meta property="og:image:type" content="image/png">
-
-<meta property="og:image:width" content="1200">
-
-<meta property="og:image:height" content="630">
-
-
+<!-- X・Twitter -->
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mlpys0.github.io/rnnr/game/ogp.png">
 
-<meta name="twitter:title" content="rnnr">
+<!-- iPhoneホーム画面用アイコン -->
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
 
-<meta name="twitter:description" content="Ren × Conon / PROFILE &amp; ARCHIVE">
+<!-- ブラウザのアイコン -->
+<link rel="icon" type="image/png" href="icon.png">
 
-<meta name="twitter:image" content="https://mlpys0.github.io/rnnr/images/ogp.png">
 
-  <link rel="stylesheet" href="./style.css?v=14">
+  <style>
+    :root {
+      --accent:#b94a60; --accent-bright:#f09aab; --accent-dark:#562337;
+      --gold:#d5b68e; --ink:#100b13; --paper:#fff1f3; --muted:#bea9b4;
+    }
+    :root[data-theme="ash"] { --accent:#818595; --accent-bright:#d0cfdd; --accent-dark:#393b49; --gold:#bbc0ce; }
+    :root[data-theme="gold"] { --accent:#aa8064; --accent-bright:#f1ce9e; --accent-dark:#51352c; --gold:#eed5a2; }
+    * { box-sizing:border-box; }
+    html,body { height:100%; }
+    body { margin:0; background:#09070b; color:var(--paper); font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; }
+    button,select { font:inherit; }
+    button { color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    [hidden] { display:none!important; }
+    .app { width:min(100%,480px); height:100vh; height:100dvh; margin:auto; display:flex; flex-direction:column; position:relative; overflow:hidden; background:var(--ink); box-shadow:0 0 70px #000; isolation:isolate; }
+    .top { flex:none; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:calc(12px + env(safe-area-inset-top)) 18px 10px; background:linear-gradient(130deg,#2b1722,#100c14); border-bottom:1px solid #ffffff1c; }
+    .brand { font:22px/1 Georgia,serif; letter-spacing:.23em; color:var(--gold); white-space:nowrap; }
+    .brand small { display:block; margin-top:5px; font:8px/1.4 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; letter-spacing:.19em; color:#bd9faa; }
+    .top-right { display:flex; align-items:center; gap:10px; }
+    .coin { border:1px solid #8a6a59a8; background:#281c24; border-radius:6px; padding:5px 9px; font-size:12px; color:#efce9c; white-space:nowrap; }
+    .clock { color:#af9ba3; font-size:11px; font-variant-numeric:tabular-nums; }
+    .stats { flex:none; display:flex; align-items:center; gap:12px; padding:10px 16px; background:#1c111b; border-bottom:1px solid #ffffff12; }
+    .lv { font:13px Georgia,serif; letter-spacing:.08em; padding:8px 10px; border:1px solid var(--accent); border-radius:4px; color:#ffe8ed; white-space:nowrap; }
+    .xp-body { flex:1; min-width:0; }
+    .xp-label { display:flex; justify-content:space-between; gap:5px; font-size:10px; color:#e9cdd6; margin-bottom:6px; }
+    .xp-label span:last-child { color:#bb9fac; font-variant-numeric:tabular-nums; }
+    .track { height:6px; background:#432936; border-radius:10px; overflow:hidden; }
+    .fill { height:100%; width:0; background:linear-gradient(90deg,var(--accent-dark),var(--accent-bright)); transition:width .35s; }
+    .daily { font-size:10px; padding:8px 9px; background:#46303d; border:1px solid #9d7184; border-radius:5px; white-space:nowrap; }
+    .daily.claimed { opacity:.55; }
+    .scene { position:relative; flex:1; min-height:0; isolation:isolate; overflow:hidden; background:#22141b; --photo:url('ren.jpg'); }
+    .scene::before { content:""; position:absolute; inset:-24px; background-image:var(--photo); background-position:center; background-size:cover; filter:blur(24px) brightness(.43); transform:scale(1.12); }
+    .scene::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:2; background:linear-gradient(180deg,#08040a1a 45%,#130912a0 100%); }
+    .character-video { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; pointer-events:none; background:#1a1018; }
+    .art { position:absolute; inset:0; height:100%; width:100%; z-index:1; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+    .touch-zone { fill:transparent; cursor:pointer; }
+    .hint { pointer-events:none; opacity:0; transition:opacity .2s; }
+    .art.show-hints .hint { opacity:1; }
+    .hint rect,.hint ellipse { fill:#47162665; stroke:#f0d8d9; stroke-width:2; stroke-dasharray:8 5; }
+    .hint text { filter:drop-shadow(0 1px 3px #000); }
+    .hint text { fill:white; font-weight:700; font-size:25px; text-anchor:middle; stroke:#421e2e; paint-order:stroke; stroke-width:3; }
+    .scene-label { position:absolute; z-index:3; top:15px; left:17px; pointer-events:none; text-shadow:0 1px 9px #000; font:10px Georgia,serif; letter-spacing:.22em; }
+    .scene-label span { display:block; font:10px "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; letter-spacing:.05em; margin-top:6px; color:#efced5; }
+    .scene-help { position:absolute; z-index:3; bottom:12px; right:12px; padding:5px 8px; border:1px solid #e2c3ce5a; border-radius:3px; font-size:10px; color:#f4e1e7; background:#170c14a0; pointer-events:none; }
+    .ripple { position:absolute; z-index:4; pointer-events:none; width:14px; height:14px; border:1.5px solid #fff7ee; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 12px var(--accent-bright); animation:ripple .65s ease-out forwards; }
+    .ripple::after { content:'✧'; position:absolute; top:-18px; left:22px; font:18px Georgia,serif; color:var(--gold); animation:twinkle .65s ease-out forwards; }
+    @keyframes ripple { 0% { width:14px;height:14px;opacity:1 } 100% { width:100px;height:100px;opacity:0 } }
+    @keyframes twinkle { to { transform:translateY(-22px) rotate(25deg);opacity:0 } }
+    .float { position:absolute; z-index:5; pointer-events:none; padding:6px 12px; transform:translate(-50%,-50%); border-radius:20px; background:#381625e3; border:1px solid #ecbdce; font-size:11px; white-space:nowrap; animation:floatUp 1.1s ease-out forwards; }
+    @keyframes floatUp { 0% { opacity:0;transform:translate(-50%,-15%) } 18% { opacity:1;transform:translate(-50%,-50%) } 75% { opacity:1 } 100% { opacity:0;transform:translate(-50%,-105%) } }
+    .dialogue { flex:none; min-height:158px; position:relative; padding:14px 20px 12px; border-top:1px solid #9e7787; background:linear-gradient(120deg,#30202b,#130f19 80%); box-shadow:0 -7px 20px #100510aa; }
+    .dialogue::before { content:""; position:absolute; left:18px; top:-1px; width:82px; height:2px; background:var(--gold); }
+    .speaker { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .speaker strong { font-size:16px; letter-spacing:.1em; }
+    .speaker small { font:9px Georgia,serif; color:var(--gold); letter-spacing:.1em; text-align:right; }
+    .line { margin:0; min-height:69px; font-size:14px; line-height:1.85; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .next { float:right; border:0; background:none; font:10px Georgia,serif; letter-spacing:.17em; color:#d4a0b0; padding:0 0 3px; }
+    .nav { flex:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; padding:8px 8px calc(9px + env(safe-area-inset-bottom)); background:#0d0a10; border-top:1px solid #ffffff1d; }
+    .nav button { min-width:0; padding:5px 0 4px; display:flex; align-items:center; flex-direction:column; gap:3px; border:1px solid transparent; border-radius:6px; background:none; color:#a595a1; font-size:10px; }
+    .nav button.active { background:#35202d; border-color:#844459; color:#ffe7ec; }
+    .nav-icon { font:19px/20px Georgia,serif; }
+    .backdrop { position:absolute; inset:0; z-index:20; background:#000a; display:flex; align-items:flex-end; }
+    .sheet { width:100%; max-height:82%; min-height:25%; overflow:auto; padding:21px 20px calc(21px + env(safe-area-inset-bottom)); border-top:1px solid var(--gold); border-radius:16px 16px 0 0; box-shadow:0 -14px 35px #000b; background:linear-gradient(140deg,#34222e,#18101c 82%); }
+    .sheet-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:13px; }
+    .sheet-head h2 { margin:0; font:19px Georgia,serif; letter-spacing:.08em; color:var(--gold); }
+    .close { width:33px; height:33px; border:1px solid #8e6c79; background:#261824; border-radius:50%; font-size:20px; }
+    .subtext { font-size:12px; line-height:1.8; color:#d4bec9; margin:0 0 14px; }
+    .card { border:1px solid #75505e; border-radius:9px; padding:14px; margin:10px 0; background:#221620bb; }
+    .card h3 { font-size:14px; margin:0 0 6px; font-weight:600; color:#fff0f3; }
+    .card p { font-size:12px; line-height:1.7; margin:5px 0 9px; color:#d7bfca; }
+    .card small { color:#caa9b8; font-size:11px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .action { border:1px solid #ac7085; border-radius:6px; background:linear-gradient(120deg,#80394d,#592639); padding:10px 12px; color:#fff5f7; font-size:12px; }
+    .action.secondary { border-color:#886d76; background:#30212b; }
+    .action:disabled { opacity:.42; cursor:not-allowed; }
+    .action.wide { width:100%; margin-top:10px; }
+    .pill { border:1px solid #aa8694; color:#f3d1dd; padding:4px 8px; border-radius:30px; font-size:10px; white-space:nowrap; }
+    .muted { color:#b7a0ac; font-size:11px; }
+    .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .gallery-option { display:block; border:1px solid #76515f; border-radius:8px; overflow:hidden; background:#1c131b; text-align:left; padding:0; }
+    .gallery-option.chosen { border:2px solid var(--gold); }
+    .gallery-option:disabled { opacity:.5; }
+    .gallery-option img { width:100%; height:108px; object-fit:cover; display:block; }
+    .movie-cover { position:relative; }
+    .movie-cover span { position:absolute; right:7px; top:7px; background:#24151ddd; border:1px solid #d5b68e91; color:#f9e3c1; border-radius:3px; padding:3px 6px; font:10px Georgia,serif; letter-spacing:.07em; }
+    .gallery-option.movie-locked img { filter:grayscale(.7) brightness(.48); }
+    .gallery-option.movie-locked { opacity:1; }
+
+    .placeholder { height:108px; display:flex; align-items:center; justify-content:center; background:repeating-linear-gradient(35deg,#241924,#241924 9px,#30222c 9px,#30222c 18px); font-size:11px; color:#bd9ea9; text-align:center; padding:10px; }
+    .gallery-option b { display:block; font-size:12px; margin:8px 9px 2px; }
+    .gallery-option small { display:block; font-size:10px; color:#c9aebc; margin:0 9px 9px; }
+    .log-item { padding:11px 0; border-bottom:1px solid #ffffff1a; line-height:1.75; font-size:12px; }
+    .log-item small { display:block; font-size:10px; color:#c596ab; margin-bottom:3px; }
+    .setting-row { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:12px 0; border-bottom:1px solid #ffffff17; font-size:13px; }
+    .setting-row select { max-width:150px; background:#342231; color:#fff; border:1px solid #95717f; border-radius:5px; padding:8px; }
+    .setting-row input[type=checkbox] { width:19px; height:19px; accent-color:var(--accent); }
+    .smallheading { margin:18px 0 8px; font-size:12px; color:var(--gold); letter-spacing:.08em; }
+    .intro { position:absolute; z-index:40; inset:0; display:flex; justify-content:center; align-items:center; flex-direction:column; padding:28px; background:linear-gradient(#0e0814b8,#150913e8),url('ren.jpg') center/cover; text-align:center; }
+    .intro::before { content:""; position:absolute; inset:18px; border:1px solid #b8a0806b; pointer-events:none; }
+    .intro::after { content:""; position:absolute; inset:25px; border:1px solid #b8a08035; pointer-events:none; }
+    .intro-content { position:relative; z-index:1; max-width:330px; }
+    .intro-eyebrow { font:11px Georgia,serif; letter-spacing:.32em; color:#eed6b9; margin:0 0 35px; }
+    .intro h1 { font-size:clamp(22px,7vw,32px); letter-spacing:.13em; line-height:1.6; font-weight:500; margin:0 0 16px; text-shadow:0 2px 12px #000; }
+    .intro-divider { height:1px; width:100px; margin:19px auto; background:var(--gold); }
+    .intro-title { font:18px Georgia,serif; letter-spacing:.23em; margin:0 0 2px; color:#f3cfd8; }
+    .intro-sub { font-size:11px; letter-spacing:.23em; color:#c9aab7; }
+    .start { background:#522338df; border:1px solid #dbc3ae; border-radius:2px; color:#fff4f5; padding:14px 55px; margin-top:46px; font:12px Georgia,serif; letter-spacing:.28em; }
+    .intro-foot { margin-top:19px; color:#c0aab1; font-size:10px; }
+    .rnnr-return { display:inline-block; color:#d5b4c0; font-size:11px; letter-spacing:.12em; text-decoration:none; border-bottom:1px solid #9e7787; padding:5px 3px; }
+    .intro .rnnr-return { margin-top:12px; }
+    .modal { position:absolute; z-index:35; inset:0; display:flex; align-items:center; justify-content:center; padding:23px; background:#0b060cdb; }
+    .modal-content { width:100%; max-width:355px; position:relative; border:1px solid var(--gold); background:linear-gradient(150deg,#392532,#160e1b); text-align:center; padding:26px 22px; box-shadow:0 0 48px #000b; }
+    .modal-label { color:var(--gold); letter-spacing:.24em; font:11px Georgia,serif; }
+    .modal h2 { font-size:21px; font-weight:500; margin:17px 0 10px; }
+    .modal p { font-size:13px; line-height:1.95; color:#ebd7dc; }
+    .reward { display:flex; justify-content:center; gap:12px; margin:20px 0 16px; }
+    .reward span { border:1px solid #9a7182; border-radius:5px; padding:12px 16px; font-size:14px; background:#311e2a; }
+    .toast { position:absolute; z-index:45; bottom:calc(80px + env(safe-area-inset-bottom)); left:50%; transform:translate(-50%,10px); opacity:0; pointer-events:none; max-width:90%; width:max-content; background:#39202d; color:#fff; border:1px solid var(--gold); border-radius:7px; padding:10px 17px; font-size:12px; text-align:center; transition:opacity .2s,transform .2s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-height:680px) { .top{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:5px}.stats{padding-top:6px;padding-bottom:6px}.dialogue{padding:10px 17px 9px;min-height:128px}.line{font-size:12px;min-height:48px}.nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.nav button{font-size:9px}.brand{font-size:19px}.start{margin-top:25px} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important } }
+
+    /* ── 起動演出：暗転 → 背景 → タイトル → GAME START ── */
+    .intro {
+      background:#0a070d;
+      overflow:hidden;
+      opacity:1;
+      transition:opacity .68s ease, filter .68s ease;
+    }
+    .intro::before {
+      inset:-16px;
+      border:0;
+      z-index:0;
+      background:linear-gradient(180deg,#0b0714ae 0%,#170916d7 100%),url('ren.jpg') center/cover no-repeat;
+      opacity:0;
+      transform:scale(1.12);
+      animation:renOpeningImage 2.1s cubic-bezier(.18,.65,.20,1) forwards;
+    }
+    .intro::after {
+      inset:18px;
+      border:1px solid #d6b996aa;
+      box-shadow:inset 0 0 0 6px #11091180,inset 0 0 0 7px #b8a0804d;
+      z-index:0;
+      opacity:0;
+      transform:scale(1.035);
+      animation:renOpeningFrame 1s ease .5s both;
+    }
+    .intro-content { z-index:1; }
+    .intro-eyebrow { animation:renOpeningText .8s ease .45s both; }
+    .intro h1 { animation:renOpeningTitle 1.15s cubic-bezier(.2,.7,.2,1) .82s both; }
+    .intro-divider { transform-origin:center; animation:renOpeningRule .85s ease 1.35s both; }
+    .intro-title { animation:renOpeningText .8s ease 1.52s both; }
+    .intro-sub { animation:renOpeningText .8s ease 1.68s both; }
+    .start { animation:renOpeningText .75s ease 1.95s both; transition:background .2s,border-color .2s; }
+    .start:hover { background:#733247; border-color:#fff1d9; }
+    .intro-foot { animation:renOpeningText .7s ease 2.15s both; }
+    .intro.is-leaving { opacity:0; filter:blur(5px); pointer-events:none; }
+    @keyframes renOpeningImage {
+      0% { opacity:0; transform:scale(1.12); filter:blur(8px); }
+      30% { opacity:1; }
+      100% { opacity:1; transform:scale(1); filter:blur(0); }
+    }
+    @keyframes renOpeningFrame {
+      from { opacity:0; transform:scale(1.035); }
+      to { opacity:1; transform:scale(1); }
+    }
+    @keyframes renOpeningText {
+      from { opacity:0; transform:translateY(13px); filter:blur(3px); }
+      to { opacity:1; transform:translateY(0); filter:blur(0); }
+    }
+    @keyframes renOpeningTitle {
+      from { opacity:0; transform:translateY(19px) scale(.97); filter:blur(9px); letter-spacing:.21em; }
+      to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); letter-spacing:.13em; }
+    }
+    @keyframes renOpeningRule {
+      from { opacity:0; transform:scaleX(0); }
+      to { opacity:1; transform:scaleX(1); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .intro,.intro::before,.intro::after,.intro-content * { animation:none!important; transition:none!important; }
+      .intro::before,.intro::after { opacity:1; transform:none; }
+      .intro.is-leaving { opacity:0; }
+    }
+
+    /* ── ストーリー用のメニューとノベルゲーム画面 ── */
+    .nav button {font-size:9px;}
+    .story-tabs {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 16px;}
+    .story-tab {padding:10px 3px;border:1px solid #6d4b59;border-radius:5px;background:#1a111b;color:#bfa8b3;font-size:12px;}
+    .story-tab.selected {background:#582a3b;border-color:#c17f97;color:#fff4f5;}
+    .story-card {border:1px solid #634453;border-radius:9px;background:linear-gradient(125deg,#2b1a26,#171019);padding:14px;margin-bottom:11px;}
+    .story-card.locked {opacity:.68;}
+    .story-card-head {display:flex;align-items:center;gap:9px;justify-content:space-between;}
+    .story-card-eyebrow {font:10px Georgia,serif;color:#cca9b7;letter-spacing:.17em;}
+    .story-card h3 {font-size:17px;font-weight:500;margin:8px 0 5px;color:#fff0f4;}
+    .story-card p {font-size:12px;color:#cdb9c3;line-height:1.7;margin:0 0 11px;}
+    .story-card .story-status {font-size:10px;border:1px solid #896979;border-radius:15px;padding:4px 8px;white-space:nowrap;color:#e3cad3;}
+    .story-card .story-status.done {color:#e5d2b6;}
+    .story-card .action {min-width:100px;}
+    .story-screen {position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;isolation:isolate;background:#0a080e;overflow:hidden;}
+    .story-backdrop {position:absolute;z-index:-2;inset:-5%;background-image:linear-gradient(180deg,rgba(10,6,13,.53),rgba(9,5,11,.25) 36%,rgba(8,5,11,.82) 83%),url('ren.jpg');background-size:cover;background-position:center;filter:saturate(.76);transform:scale(1.04);}
+    .story-screen::after {content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#100b1399,transparent 70%);pointer-events:none;}
+    .story-head {position:relative;display:flex;align-items:center;gap:9px;justify-content:space-between;min-height:67px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#110b17c0,transparent);}
+    .story-close,.story-restart {border:1px solid #9c788574;background:#1d121ad9;border-radius:5px;font-size:12px;padding:8px 9px;white-space:nowrap;}
+    .story-close span {font-size:11px;}
+    .story-heading {flex:1;min-width:0;text-align:center;}
+    .story-heading small {display:block;font:9px Georgia,serif;letter-spacing:.16em;color:#d9b4c4;}
+    .story-heading strong {display:block;margin-top:5px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .story-spacer {flex:1;min-height:25px;}
+    .story-window {flex:none;position:relative;min-height:268px;max-height:63%;overflow-y:auto;margin:0 12px calc(14px + env(safe-area-inset-bottom));padding:17px 17px 11px;background:linear-gradient(150deg,#31212be8,#120e17f4 83%);border:1px solid #bb83937d;border-radius:8px;box-shadow:0 10px 45px #0009;}
+    .story-window::before {content:"";position:absolute;top:0;left:18px;width:64px;height:2px;background:#c77f96;}
+    .story-kicker {font:9px Georgia,serif;letter-spacing:.15em;color:#c8a3b1;}
+    .story-name {font-size:15px;margin-top:13px;color:#ffeef2;min-height:22px;}
+    .story-text {min-height:92px;margin-top:8px;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#f5e9ee;}
+    .story-name.narration {color:#c6a7b3;font-size:11px;}
+    .story-choices {display:flex;flex-direction:column;gap:8px;margin:14px 0 5px;}
+    .story-choices button {width:100%;text-align:center;padding:12px 10px;background:#462639;border:1px solid #b57a90;border-radius:5px;font-size:13px;line-height:1.5;}
+    .story-choices button:active {background:#794159;}
+    .story-next {width:100%;display:flex;justify-content:space-between;align-items:center;background:#39212f;border:1px solid #9f6a7a;border-radius:5px;margin-top:15px;padding:11px 14px;font-size:12px;letter-spacing:.15em;}
+    .story-next span {font-size:21px;line-height:12px;}
+    .story-progress {display:flex;justify-content:space-between;margin-top:11px;font:9px Georgia,serif;letter-spacing:.12em;color:#b99aaa;}
+    @media(max-height:680px){.story-window{max-height:72%;min-height:200px;padding:12px}.story-text{min-height:65px;font-size:12px}.story-head{min-height:52px}}
+    @media(prefers-reduced-motion:reduce){.story-backdrop{transform:none}}
+    /* ── ノベル画面だけを乙女ゲーム式に：背景と立ち絵を独立レイヤー化 ── */
+    .story-backdrop {filter:blur(15px) brightness(.52) saturate(.65);transform:scale(1.1);}
+    /* 1話につき一枚絵のみ：前景レイヤーなしでも画像を鮮明に表示 */
+    .story-screen.one-image .story-backdrop {filter:brightness(.86) saturate(.95);transform:scale(1.035);}
+    .story-figure {position:absolute;z-index:-1;inset:9% 0 20% 0;overflow:hidden;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;}
+    .story-standing {width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%;opacity:1;
+      -webkit-mask-image:radial-gradient(ellipse 88% 76% at 50% 39%,#000 54%,transparent 100%);
+      mask-image:radial-gradient(ellipse 88% 76% at 50% 39%,#000 54%,transparent 100%);
+      transition:opacity .25s ease,transform .3s ease;}
+    .story-standing.is-cutout {object-fit:contain;object-position:center bottom;
+      -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
+      mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);}
+    .story-standing.is-narrating {opacity:.8;}
+    .story-screen::after {background:linear-gradient(180deg,#100b134d 0%,transparent 28%,#120a17cc 90%);}
+    .story-head {z-index:2;}
+    .story-spacer {pointer-events:none;}
+    .story-window {z-index:2;min-height:220px;max-height:56%;background:linear-gradient(150deg,#2e1d29e8,#100b15f5 90%);
+      border:1px solid #b77e90a6;box-shadow:0 7px 38px #000b;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+    .story-window::before {background:#c5839a;}
+    .story-name {display:inline-block;min-width:72px;border-bottom:1px solid #c28aa087;padding-bottom:5px;}
+    .story-text {min-height:75px;}
+    .story-next {margin-top:10px;}
+    .story-tap-guide {position:absolute;right:16px;bottom:12px;z-index:1;font:10px Georgia,serif;color:#f7dfec9c;pointer-events:none;letter-spacing:.15em;}
+    @media(max-height:680px){.story-figure{top:8%;bottom:23%}.story-window{min-height:185px;max-height:65%}.story-text{min-height:55px}}
+    @media(prefers-reduced-motion:reduce){.story-standing{transition:none!important}}
+
+
+    /* ── CHARACTER PROFILE：既存機能と独立した人物紹介 ── */
+    .profile-trigger {position:absolute;z-index:6;top:13px;right:13px;padding:9px 11px;border:1px solid #d9b1bd8e;
+      border-radius:5px;background:#1d101bba;color:#fff1f3;box-shadow:0 3px 18px #08040aaa;
+      font:10px Georgia,serif;letter-spacing:.14em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+    .profile-cover {display:flex;align-items:center;gap:17px;padding:5px 0 16px;margin:0 0 12px;border-bottom:1px solid #b78a9a50;}
+    .profile-picture {width:106px;height:146px;flex:none;object-fit:cover;object-position:center 24%;
+      border:1px solid #a47d8b;border-radius:6px;background:#120b13;box-shadow:0 7px 24px #060307a6;}
+    .profile-intro {min-width:0;}
+    .profile-label {font:10px Georgia,serif;color:var(--gold);letter-spacing:.17em;}
+    .profile-intro h3 {font-size:25px;line-height:1.42;margin:11px 0 2px;letter-spacing:.1em;font-weight:500;color:#fff0f4;}
+    .profile-reading {color:#d1adbd;font-size:12px;line-height:1.6;margin:1px 0 13px;}
+    .profile-role {font-size:11px;line-height:1.7;color:#f6cdd8;border-left:2px solid var(--accent);padding-left:9px;}
+    .profile-rows {margin:9px 0 18px;}
+    .profile-row {display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start;padding:12px 3px;
+      border-bottom:1px solid #fff1f31b;}
+    .profile-term {font-size:11px;color:var(--gold);letter-spacing:.05em;line-height:1.8;}
+    .profile-value {font-size:13px;color:#f9e9ef;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;}
+    .profile-notes {font-size:12px;line-height:2;color:#e9d7df;background:#1d121bc7;border-left:2px solid #9e536b;
+      border-radius:0 6px 6px 0;padding:12px 14px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere;}
+    .profile-date-card {border:1px solid #896273;border-radius:8px;background:#241722;padding:16px 13px;margin:16px 0 7px;}
+    .profile-date-card p {font-size:11px;line-height:1.85;color:#d4bec8;margin:7px 0 12px;}
+    .profile-date-options {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .profile-date-options select {min-width:85px;flex:1;border:1px solid #977385;background:#342331;color:#fdf2f6;
+      border-radius:5px;padding:10px 7px;font-size:16px;font-family:inherit;}
+    .profile-date-actions {display:flex;gap:8px;margin-top:11px;}
+    .profile-date-actions .action {flex:1;}
+    @media(max-width:375px){.profile-cover{gap:12px}.profile-picture{width:89px;height:128px}.profile-intro h3{font-size:21px}
+      .profile-row{grid-template-columns:69px minmax(0,1fr)}.profile-date-options select{min-width:70px}}
+  </style>
 </head>
-
 <body>
-
-
-
-<!-- =========================
-     ENTRY WARNING
-========================== -->
-
-<div class="entry-warning" id="entry-warning" aria-hidden="false">
-
-  <div class="entry-warning-card">
-
-    <span class="entry-warning-mark">
-      ◇
-    </span>
-
-    <p class="entry-warning-label">
-      BEFORE ENTERING
-    </p>
-
-    <h2>
-      NOTICE
-    </h2>
-
-    <p class="entry-warning-text">
-      このページには<br>
-
-      <span class="entry-warning-work">
-        『四人の飼育。逃げ場なし』より東雲蓮
-      </span>
-
-      <br>
-      との夢要素を含む記載があります。<br><br>
-
-      苦手な方、少しでも抵抗のある方は<br>
-      閲覧をご遠慮ください。
-    </p>
-
-    <button type="button" class="entry-warning-button" id="entry-warning-button">
-      ENTER
-    </button>
-
-  </div>
-
-</div>
-
-
-<main>
-
-  <!-- =========================
-       COVER
-  ========================== -->
-
-  <header class="hero" id="top">
-
-    <div class="hero-content">
-
-      <div class="hero-title">
-        <h1>rnnr</h1>
-        <p class="subtitle">PROFILE &amp; ARCHIVE</p>
-      </div>
-
-      <nav class="jump-nav hero-nav">
-      <a href="#top" class="nav-top">TOP</a>
-      <a href="#about-me" class="nav-me">ME</a>
-      <a href="#about-him" class="nav-him">HIM</a>
-      <a href="#about-us" class="nav-us">US</a>
-      <a href="#our-stories" class="nav-stories">STORY</a>
-      <a href="#image-songs" class="nav-songs">SONGS</a>
-      <a href="#gallery" class="nav-gallery">GALLERY</a>
-    </nav>
-
-      <div class="note">
-  <span class="note-mark">◇</span>
-
-  <p>
-    このページには<br>
-
-    <span class="note-work">
-      『四人の飼育。逃げ場なし』より東雲蓮
-    </span>
-
-    <br>
-    との夢要素を含む記載があります。<br>
-    苦手な方/少しでも抵抗のある方は<br>
-    閲覧をご遠慮ください。
-  </p>
-</div>
-      
-    </div>
-
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">REN<small>PRIVATE ROOM</small></div>
+    <div class="top-right"><span class="coin" id="coin">◈ 100</span><span class="clock" id="clock">--:--</span></div>
   </header>
+  <section class="stats" aria-label="親密度">
+    <div class="lv" id="level">LV. 01</div>
+    <div class="xp-body">
+      <div class="xp-label"><span>♡ 親密度</span><span id="xpText">0 / 30</span></div>
+      <div class="track"><div class="fill" id="xpFill"></div></div>
+    </div>
+    <button class="daily" id="dailyBtn" type="button">DAILY ●</button>
+  </section>
+  <main class="scene" id="scene">
+    <div class="scene-label">SHINONOME REN<span>任意の場所に触れてください</span></div>
+    <button class="profile-trigger" id="profileBtn" type="button" aria-label="東雲蓮のプロフィールを開く">PROFILE ›</button>
+    <video class="character-video" id="characterVideo" muted playsinline webkit-playsinline autoplay loop preload="none" poster="ren-motion-poster.jpg" hidden aria-hidden="true"></video>
+    <svg class="art" id="art" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-label="蓮のイラスト。頭、目、頬、口、肩、服、手をタップできます">
+      <image id="characterImage" href="ren.jpg" width="1280" height="960"></image>
+      <g id="touchAreas">
+        <!-- タップ判定は tap-zones.json から自動で読み込みます -->
+      </g>
+      <g id="touchHints" class="hint" aria-hidden="true"></g>
+    </svg>
+    <div class="scene-help">TAP / LONG PRESS</div>
+  </main>
+  <section class="dialogue" aria-live="polite">
+    <div class="speaker"><strong>東雲 蓮</strong><small id="actionName">HOME · GREETING</small></div>
+    <p class="line" id="line">……来たのか。まあ、好きにしてけよ。</p>
+    <button class="next" id="next" type="button">TAP TO TALK　⌄</button>
+  </section>
+  <nav class="nav" aria-label="メニュー">
+    <button id="navHome" class="active" type="button"><span class="nav-icon">✧</span>ホーム</button>
+    <button id="navGift" type="button"><span class="nav-icon">♡</span>贈り物</button>
+    <button id="navImages" type="button"><span class="nav-icon">▧</span>画像</button>
+    <button id="navStory" type="button"><span class="nav-icon">◇</span>物語</button>
+    <button id="navLog" type="button"><span class="nav-icon">☷</span>記録</button>
+    <button id="navSettings" type="button"><span class="nav-icon">⚙</span>設定</button>
+  </nav>
 
-
-  <!-- スクロール後に上部へ残るメニュー -->
-
-  <nav class="jump-nav sticky-nav">
-  <a href="#top" class="nav-top">TOP</a>
-  <a href="#about-me" class="nav-me">ME</a>
-  <a href="#about-him" class="nav-him">HIM</a>
-  <a href="#about-us" class="nav-us">US</a>
-      <a href="#our-stories" class="nav-stories">STORY</a>
-  <a href="#image-songs" class="nav-songs">SONGS</a>
-  <a href="#gallery" class="nav-gallery">GALLERY</a>
-</nav>
-
-
-  <!-- =========================
-       ABOUT ME / 夢主
-  ========================== -->
-
-  <div class="chapter-title chapter-me" id="about-me">
-  <span class="chapter-number">01</span>
-  <h2>ABOUT ME</h2>
-  <p>Conon Mayuzumi</p>
+  <div class="backdrop" id="backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head"><h2 id="sheetTitle">MENU</h2><button class="close" id="close" type="button" aria-label="閉じる">×</button></div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+  <!-- ストーリーモード：画像の上に重ねる専用画面 -->
+  <section class="story-screen" id="storyScreen" hidden role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <div class="story-backdrop" id="storyBackdrop"></div>
+    <div class="story-figure" id="storyFigure" aria-hidden="true"><img class="story-standing" id="storyStanding" alt="" src="ren.jpg"></div>
+    <header class="story-head">
+      <button class="story-close" id="storyClose" type="button" aria-label="物語を閉じる">‹ <span>戻る</span></button>
+      <div class="story-heading"><small id="storyCategory">MAIN STORY</small><strong id="storyTitle">STORY</strong></div>
+      <button class="story-restart" id="storyRestart" type="button">最初から</button>
+    </header>
+    <div class="story-spacer"></div>
+    <div class="story-tap-guide">TAP TO READ</div>
+    <div class="story-window" id="storyWindow">
+      <div class="story-kicker" id="storyKicker">EPISODE 01</div>
+      <div class="story-name" id="storyName">蓮</div>
+      <div class="story-text" id="storyText" aria-live="polite"></div>
+      <div class="story-choices" id="storyChoices" hidden></div>
+      <button class="story-next" id="storyNext" type="button">次へ <span>›</span></button>
+      <div class="story-progress"><span id="storyProgress">01 / 05</span><span>REN PRIVATE ROOM</span></div>
+    </div>
+  </section>
+  <section class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+    <div class="modal-content">
+      <div class="modal-label">DAILY LOGIN BONUS</div>
+      <h2 id="loginTitle">今日も会いに来たのか。</h2>
+      <p>「……ほら。今日の分、受け取っとけ。」</p>
+      <div class="reward"><span>◈ +50</span><span>♡ +12</span></div>
+      <button class="action wide" id="claimLogin" type="button">ログインボーナスを受け取る</button>
+      <button class="action secondary wide" id="closeLogin" type="button">あとで受け取る</button>
+    </div>
+  </section>
+  <section class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-content">
+      <p class="intro-eyebrow">PRIVATE CHARACTER GAME</p>
+      <h1 id="introTitle">四人の飼育。<br>逃げ場なし</h1>
+      <div class="intro-divider"></div>
+      <p class="intro-title">REN</p>
+      <p class="intro-sub">東雲 蓮 / PRIVATE ROOM</p>
+      <button class="start" id="start" type="button">GAME START</button>
+      <div class="intro-foot">TAP TO ENTER HIS WORLD</div>
+      <a class="rnnr-return" href="../">RETURN TO rnnr</a>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
-
-
-  <section class="card her">
-    <h2>プロフィール</h2>
-
-    <div class="profile">名前　　黛 呼暖（まゆずみ このん）
-年齢　　22歳<div>身長　　155cm</div><div>誕生日　12月5日
-一人称　わたし
-二人称　〇〇くん/ちゃん、あなた
-三人称　あのひと
-    </div></div>
-  </section>
-
-  <div class="character-preview">
-  <a href="images/neruko01.PNG" class="lightbox-trigger" data-group="neruko">
-    <img src="images/neruko01.PNG" alt="呼暖イラスト1">
-  </a>
-
-  <a href="images/neruko02.PNG" class="lightbox-trigger" data-group="neruko">
-    <img src="images/neruko02.PNG" alt="呼暖イラスト2">
-  </a>
-
-  <a href="images/neruko03.PNG" class="lightbox-trigger" data-group="neruko">
-    <img src="images/neruko03.PNG" alt="呼暖イラスト3">
-  </a>
-<a class="lightbox-trigger" data-group="neruko" href="images/IMG_9734.png"><img src="images/IMG_9734.png" alt="呼暖イラスト4" loading="lazy"></a><a class="lightbox-trigger" data-group="neruko" href="images/IMG_9733.png"><img src="images/IMG_9733.png" alt="呼暖イラスト5" loading="lazy"></a><a class="lightbox-trigger" data-group="neruko" href="images/IMG_9837.png"><img src="images/IMG_9837.png" alt="呼暖イラスト6" loading="lazy"></a></div>
-
-  <section class="card her">
-    <h2>容姿</h2>
-
-    <div class="profile">瞳色　　暗い灰色<div>髪型　　ぱっつんに近い前髪、姫カット、腰上くらいまでのロングヘア
-髪色　　黒髪に灰色のインナーカラー<div>表情　　基本的に穏やか。蓮の前では表情豊かで、よく笑いよく泣く。
-    </div></div></div>
-  </section>
-
-  
-  <section class="card her">
-    <h2>恋人に対して</h2>
-
-    <p class="text-block">💬「蓮くん」
-基本蓮の言うことは素直に聞く。
-かなり気持ちを言葉や行動にする（しようと心がけている）。意味もなく手や腕に触れることも多々ある。
-口では文句を言いつつも満更でもなさそうな蓮を見るのが好き。また、呆れたような顔を向けられたいがためにわざとらしくちょっかいを出すこともしばしば。
-蓮が何かと言うことを聞いてくれるため、甘えたりわがままを言ったりして振り回しがち。こちらも困り顔が見たいため。
-愛されている自覚が多分にあるが、自分のほうが蓮のことを好きだと思っているし、愛が重くて申し訳ないとも思っている。
-散々アピールをしているが、いざ蓮のほうから迫られると固まってしまう。</p>
-  </section>
-
-
-  <section class="card her">
-    <h2>セリフ集</h2>
-
-    <p class="text-block"><strong>【自己紹介】</strong>
-黛呼暖、22歳。えっと……あんまり紹介できるようなおもしろいことはないけど、よろしくお願いします。
-
-<strong>【褒める】</strong>
-すごい……！
-
-<strong>【謝る】</strong>
-ごめん。
-……ごめんね。
-
-<strong>【恋人を紹介】</strong>
-東雲蓮くん。優しくてかっこよくて……わたしにはもったいないくらい素敵なひと。これ言うと怒られるから、蓮くんには内緒にしてね？
-
-<strong>【蓮に対して（通常時）】</strong>
-蓮くんだいすき！
-ずっと一緒にいてくれる？
-……わたしのこと嫌いになった？
-やだ。
-自分だってぼろぼろのくせに。
-殺しちゃいたいくらい好き。
-ねえ、わたしのこと殺してくれる？
-
-<strong>【蓮に対して（迫られた場合）】</strong>
-ま、待って……。
-ほ、ほんとに？
-蓮くん、なんかいつもと違う……。
-
-<strong>【言わなそうな言葉／口調】</strong>
-語気を荒らげる</p>
-
-  </section>
-
-
-  <!-- 二人のちみキャラなどを置く場所 -->
-  <div class="pair-divider">
-
-    <!--
-    <img src="images/neruko-chibi.png" alt="">
-    <img src="images/ren-chibi.png" alt="">
-    -->
-
-  </div>
-
-
-
-  <!-- =========================
-       御相手
-  ========================== -->
-
-<div class="chapter-title chapter-him" id="about-him">
-  <span class="chapter-number">02</span>
-  <h2>ABOUT HIM</h2>
-  <p>Ren Shinonome</p>
-</div>
-
-
-  <section class="card him">
-    <h2>プロフィール</h2>
-
-    <div class="profile">名前　　東雲 蓮（しののめ れん）
-年齢　　22歳
-身長　　180cm<div>誕生日　8月15日
-一人称　俺
-二人称　呼び捨て、お前（てめえ）
-三人称　あいつ
-    </div></div>
-  </section>
-
-  <div class="character-preview">
-  <a href="images/ren01.jpg" class="lightbox-trigger" data-group="ren">
-    <img src="images/ren01.jpg" alt="蓮イラスト1">
-  </a>
-
-  <a href="images/ren02.PNG" class="lightbox-trigger" data-group="ren">
-    <img src="images/ren02.PNG" alt="蓮イラスト2">
-  </a>
-
-  <a href="images/ren03.PNG" class="lightbox-trigger" data-group="ren">
-    <img src="images/ren03.PNG" alt="蓮イラスト3">
-  </a>
-<a class="lightbox-trigger" data-group="ren" href="images/IMG_9466.png"><img src="images/IMG_9466.png" alt="蓮イラスト4" loading="lazy"></a><a class="lightbox-trigger" data-group="ren" href="images/IMG_4258.jpeg"><img src="images/IMG_4258.jpeg" alt="蓮イラスト5" loading="lazy"></a><a class="lightbox-trigger" data-group="ren" href="images/IMG_6968.png"><img src="images/IMG_6968.png" alt="蓮イラスト6" loading="lazy"></a></div>
-
-  <section class="card him">
-    <h2>容姿</h2>
-
-    <div class="profile">瞳色　　赤色
-髪色　　赤黒色
-髪の長さ　短髪
-表情　　不機嫌そう/挑発的な笑み/（呼暖に対して）目を細めて微笑む
-    </div>
-  </section>
-
-
-  <section class="card him">
-    <h2>恋人に対して</h2>
-
-    <p class="text-block">💬「呼暖」
-守りたい。どことなく危なっかしくて目が離せない。
-甘えたり引っ付いたりしてくるのを軽くあしらいつつも引き剥がせないし、むしろくっついてきたら離さない（離れるとちょっと不機嫌になるか寂しそうにする）。
-自分から言葉にするのはなんとなく気恥ずかしい。
-呼暖に何か言われるとなんだかんだ言うことを聞いてしまうが、度が過ぎると叱る。
-愛されている自覚がかなりある。</p>
-  </section>
-
-
-  <section class="card him">
-    <h2>セリフ集</h2>
-
-    <p class="text-block">「……んなこと、言われなくてもわかってんだよ」
-「一生だからな。途中で逃げんなよ」
-「……責任、取るよ」
-「なぁ呼暖……俺、お前のこと好きだよ。好きに決まってんだろ、なぁ」
-「重い？ めんどくさい？……上等。俺は追撃役だぞ。逃げるもん追い回すのが仕事だ。お前に追われるくらいがちょうどいい」
-「一生離さねぇ？ 逆だろ。俺がお前を一生離さねぇんだよ」
-「おいで」
-「もう歩かなくていい。抱えてやる」
-「殺すとか死ぬとか、軽々しく口にすんな。死んだら終わりだろ。一緒にいれねぇだろうが」
-「……いいか、よく聞け。俺はお前を殺さねぇ。死なせねぇ。何があっても。その代わり、逃げたら地の果てまで追いかけて、二度と歩けなくしてやる」
-「……調子乗ってんのは分かった。けどな、呼暖。攻めんのは百年早ぇんだよ」
-「……好きだ。お前のことが。ずっと、ずっと好きだ」
-「俺は、お前に許されていいような人間じゃねぇよ」
-「……重ぇぞ。俺が背負ってるもん、全部」
-「……ほんとにいいのかよ。こんな俺で」
-「ありがとう。……俺の全部、お前にやる」</p>
-  </section>
-
-
-  <!-- =========================
-       二人について
-  ========================== -->
-
-<div class="chapter-title chapter-us" id="about-us">
-  <span class="chapter-number">03</span>
-  <h2>ABOUT US</h2>
-  <p>Ren × Conon</p>
-</div>
-  
-  <section class="card relationship about-us-images-card">
-
-  <div class="about-us-images">
-
-    <a href="images/about-us01.PNG" class="lightbox-trigger" data-group="about-us">
-      <img src="images/about-us01.PNG" alt="Ren × Conon 01" loading="lazy">
-    </a>
-
-    <a href="images/about-us02.PNG" class="lightbox-trigger" data-group="about-us">
-      <img src="images/about-us02.PNG" alt="Ren × Conon 02" loading="lazy">
-    </a>
-
-    <a href="images/about-us03.PNG" class="lightbox-trigger" data-group="about-us">
-      <img src="images/about-us03.PNG" alt="Ren × Conon 03" loading="lazy">
-    </a>
-
-    <a href="images/about-us04.PNG" class="lightbox-trigger" data-group="about-us">
-      <img src="images/about-us04.PNG" alt="Ren × Conon 04" loading="lazy">
-    </a>
-
-  </div>
-
-</section>
-
-  <!-- =========================
-       OUR STORIES / TWO TIMELINES
-       ORIGINAL & FREETER IF
-  ========================== -->
-
-  <div class="chapter-title chapter-us chapter-stories" id="our-stories">
-    <span class="chapter-number">04</span>
-    <h2>OUR STORIES</h2>
-    <p>Two timelines, one connection.</p>
-  </div>
-
-  <section class="card relationship story-shell" aria-label="二人の物語">
-    <div class="story-section-intro">
-      <p>異なる世界線における、ふたりの記録。</p>
-    </div>
-
-    <div class="story-switch" role="tablist" aria-label="世界線を選択">
-      <button type="button" id="story-tab-original" class="story-tab is-active" data-story-tab="original" role="tab" aria-selected="true" aria-controls="story-world-original" tabindex="0">ORIGINAL</button>
-      <button type="button" id="story-tab-freeter" class="story-tab" data-story-tab="freeter" role="tab" aria-selected="false" aria-controls="story-world-freeter" tabindex="-1">FREETER IF</button>
-    </div>
-
-    <section class="story-world story-world-original" id="story-world-original" data-story-world="original" role="tabpanel" aria-labelledby="story-tab-original">
-      <div class="story-world-heading">
-        <span>MAIN TIMELINE</span>
-        <h3>ORIGINAL</h3>
-        <p>本編世界線</p>
-      </div>
-      <p class="story-world-intro">本編の出会いから現在までの記録</p>
-      <div class="story-record-grid">
-            <button type="button" class="story-record-button" data-story-record="original-beginning">
-              <span>BEGINNING</span><small>馴れ初め</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="story-record-button" data-story-record="original-relationship">
-              <span>RELATIONSHIP</span><small>関係性</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="story-record-button" data-story-record="original-story">
-              <span>STORY</span><small>主な出来事</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="story-record-button" data-story-record="original-present">
-              <span>PRESENT</span><small>現在のふたり</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-      </div>
-      <div class="story-future-door">
-        <p class="story-endline">— END OF PRESENT RECORD —</p>
-        <button class="story-future-key" type="button" aria-expanded="false" aria-controls="story-future-original" data-story-future="original" aria-label="本編世界線の未来の記録を開く">
-          <span aria-hidden="true">◇</span>
-          <small>TO BE CONTINUED...?</small>
-        </button>
-      </div>
-      <div class="story-future-panel" id="story-future-original" hidden="">
-        <div class="story-future-heading">
-          <span>RECORD UNLOCKED</span>
-          <h4>FUTURE ARCHIVE</h4>
-          <p>ORIGINAL / YEARS LATER</p>
-        </div>
-        <p class="story-future-description">ふたりの歩む物語の結末</p>
-        <div class="story-record-grid story-future-grid">
-            <button type="button" class="story-record-button story-future-record-button" data-story-record="original-years">
-              <span>YEARS LATER</span><small>数年後</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            
-            <button type="button" class="story-record-button story-future-record-button" data-story-record="original-promise">
-              <span>PROMISE</span><small>これから</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-        </div>
-        <button type="button" class="story-future-return" data-story-return="original">CLOSE FUTURE</button>
-      </div>
-    </section>
-
-    <section class="story-world story-world-freeter" id="story-world-freeter" data-story-world="freeter" role="tabpanel" aria-labelledby="story-tab-freeter" hidden="">
-      <div class="story-world-heading">
-        <span>ALTERNATE TIMELINE</span>
-        <h3>FREETER IF</h3>
-        <p>フリーターIF</p>
-      </div>
-      <p class="story-world-intro">もしも、別の人生で出会っていたら……もうひとつのふたりの記録</p>
-      <div class="story-record-grid">
-            <button type="button" class="story-record-button" data-story-record="freeter-beginning">
-              <span>BEGINNING</span><small>馴れ初め</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="story-record-button" data-story-record="freeter-relationship">
-              <span>RELATIONSHIP</span><small>関係性</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="story-record-button" data-story-record="freeter-story">
-              <span>STORY</span><small>主な出来事</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="story-record-button" data-story-record="freeter-present">
-              <span>PRESENT</span><small>現在のふたり</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-      </div>
-      <div class="story-future-door">
-        <p class="story-endline">— END OF PRESENT RECORD —</p>
-        <button class="story-future-key" type="button" aria-expanded="false" aria-controls="story-future-freeter" data-story-future="freeter" aria-label="フリーターIFの未来の記録を開く">
-          <span aria-hidden="true">◇</span>
-          <small>TO BE CONTINUED...?</small>
-        </button>
-      </div>
-      <div class="story-future-panel" id="story-future-freeter" hidden="">
-        <div class="story-future-heading">
-          <span>RECORD UNLOCKED</span>
-          <h4>FUTURE ARCHIVE</h4>
-          <p>FREETER IF / YEARS LATER</p>
-        </div>
-        <p class="story-future-description">ふたりの歩む物語の結末。</p>
-        <div class="story-record-grid story-future-grid">
-            <button type="button" class="story-record-button story-future-record-button" data-story-record="freeter-years">
-              <span>YEARS LATER</span><small>数年後</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-            
-            <button type="button" class="story-record-button story-future-record-button" data-story-record="freeter-promise">
-              <span>PROMISE</span><small>これから</small>
-              <span class="story-record-arrow" aria-hidden="true">↗</span>
-            </button>
-        </div>
-        <button type="button" class="story-future-return" data-story-return="freeter">CLOSE FUTURE</button>
-      </div>
-    </section>
-  </section>
-
-  <!-- STORY RECORD POPUPの文章：次のtemplate内を書き換えます -->
-  <template id="story-text-original-beginning">逃亡した呼暖を追い、連れ戻した張本人である蓮。当初は恐怖の対象でしかなかった彼だが、律に命じられ呼暖の監視をするなか、涙を流す呼暖をただひとり受け止めた夜から、ふたりの関係は少しずつ変わり始める。<div><br></div><div>幾度もの苦難を共に乗り越え、やがて呼暖から想いを告げたことで心が通じ合う。夕暮れの廊下で口づけを交わし、恋人同士となった。</div></template>
-
-  <template id="story-text-original-relationship">ぶっきらぼうで独占欲が強く、言葉より行動で愛情を示す蓮と、素直で愛情深く、時に自分を犠牲にしてしまう呼暖。<div><br></div><div>互いの弱さも傷も知り、それでも隣にいることを選んだふたり。守り、守られるだけではなく、互いにとって唯一、ありのままの自分をさらけ出せる存在。</div><div><br></div><div>基本的に呼暖からの矢印のほうが大きい。</div></template>
-
-  <template id="story-text-original-story">始まりの夜 ── 蓮が初めて呼暖の涙を受け止め、ふたりの間に信頼が芽生える。<div>逃亡 ── 伊織の協力のもとふたりで逃げ出す。</div><div>成就 ── 互いの気持ちを確かめ合い、恋人になる。</div><div>新たな生活の始まり ── 律の計らいで屋敷を離れ、ふたりだけの生活を始める。</div><div>初めての誕生日 ── 12月5日、蓮が手作りの革のブレスレットを呼暖に贈る。来年は蓮の誕生日を一緒に祝うことを約束した。</div></template>
-
-  <template id="story-text-original-present">屋敷を離れ、隣町でふたり暮らしをしている。律・伊織・奏斗とも交流を続けながら、穏やかな日常を重ねている。<div><br></div><div>過去の傷や不安が完全に消えたわけではない。それでも、蓮は誰かを頼ることを、呼暖は守られるだけでなく自分の足で立つことを、少しずつ覚え始めた。</div></template>
-
-  <template id="story-text-original-years">蓮は裏社会から離れ表の世界で職に就き、呼暖はなんとか大学を卒業して就職している（三人は蓮の経歴を洗うのに一役買っている）。<div>かつては明日のことすら見通せなかった蓮が、呼暖との未来を思い描くようになる。</div></template>
-
-  
-
-  <template id="story-text-original-promise">ふたりが思い描いた未来が訪れることはなかった。<div>蓮に恨みを抱く者の手によって、呼暖は命を奪われる。最愛の人を守れなかった後悔と、自分の過去が彼女の命を奪ったという自責の念を、蓮は生涯背負うこととなる。</div><div>それでも、呼暖が自分の後追いを望まないことを知っているからこそ、蓮はすべてを背負って生きることを選ぶ。</div></template>
-
-  <template id="story-text-freeter-beginning">大学四年生の呼暖が引っ越してきた先は、古びたアパートの一室だった。隣に住んでいたのは、解体現場と倉庫の夜勤を掛け持ちするフリーターの蓮。引っ越しの荷物を運んでもらったことをきっかけに、生活も境遇も異なるふたりの交流が始まる。</template>
-
-  <template id="story-text-freeter-relationship">将来の決まった大学生と、高校を中退して以来、未来に期待することをやめていたフリーター。育った環境も社会的な立場も異なる二人だが、不器用で、互いのために無理をしてしまうところはよく似ている。呼暖は蓮にとって初めて自分の人生を肯定してくれた存在であり、蓮もまた、呼暖が弱さを見せられる大切な相手。互いの足りない部分を補い合いながら、対等な関係を築いている。</template>
-
-  <template id="story-text-freeter-story">蓮の発熱をきっかけに互いの想いが通じ合う。その後、風邪をうつされた呼暖を今度は蓮が看病し、ふたりは少しずつ恋人としての日常を重ねていく。呼暖に背中を押された蓮は、過去と向き合い、高卒認定試験への挑戦を決意。呼暖の指導のもと勉強を始める。また、蓮から呼暖へお揃いのシルバーリングが贈られ、互いの左手の薬指を飾ることとなった。</template>
-
-  <template id="story-text-freeter-present">同じアパートの隣室に暮らしながら、半同棲生活を送っている。呼暖は大学とアルバイト、資格試験の勉強を両立し、蓮は仕事の傍ら高卒認定試験に向けて勉強中。食事を共にし、同じベッドで眠り、何気ない日常を分かち合っている。互いを何より大切に思っており、互いの隣が何よりも安らげる居場所となっている。</template>
-
-  <template id="story-text-freeter-years">呼暖は大学を卒業し就職。蓮も高卒認定試験に合格し、少しずつ自身の将来を考え始める。かつては明日を迎えることにさえ意味を見出せなかった蓮だったが、呼暖と過ごすうちに、当たり前のようにその隣にいる未来を望むようになった。暮らしは決して贅沢ではないものの、二人は穏やかで満ち足りた日々を送っている。</template>
-
-  
-
-  <template id="story-text-freeter-promise">何も望まなければ、何も失わずに済む。そうして生きてきた蓮に、初めて手放したくないものができた。呼暖もまた、彼と歩む未来を何より大切に思っている。</template>
-
-
-<div class="chapter-title chapter-songs" id="image-songs">
-  <span class="chapter-number">05</span>
-  <h2>IMAGE SONGS</h2>
-  <p>Music for Ren × Conon</p>
-</div>
-
-<section class="card songs-card">
-
-  <!-- =========================
-       REN × CONON
-  ========================== -->
-
-  <div class="song-group">
-    <h3 class="song-group-title">REN × CONON</h3>
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E8%99%B9/1573381037?i=1573383059" target="_blank" rel="noopener noreferrer">
-        虹
-      </a>
-
-      <p class="song-artist">二宮和也</p>
-
-      <p class="song-note">
-        面倒くさいからって　素直じゃないんだから <br>
-        何で言えないのかな？　好きだよ　一言よ？ <br>
-        …… <br>
-        虹がキレイだよ　いやお前のほうが <br>
-        テレはじめるきみに　ありがとうありがとう
-      </p>
-    </div>
-
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E3%81%B5%E3%81%9F%E3%82%8A/1811936212?i=1811936213" target="_blank" rel="noopener noreferrer">
-        ふたり
-      </a>
-
-      <p class="song-artist">SixTONES</p>
-
-      <p class="song-note">
-        孤独を感じた夜も 未来に怯えた夜も <br>
-        いつもわたしだけを照らしてくれた <br>
-        …… <br>
-        向き合って 泣き合って 抱き合って あなたの名を <br>
-        何回も何回も 呼んでもいいかな？ <br>
-        儚い光がほら消えないように <br>
-        歩いていこう　ずっとふたりのまま <br>
-      </p>
-    </div>
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E6%84%9B%E3%81%AE%E3%81%8B%E3%81%9F%E3%81%BE%E3%82%8A/1810382628?i=1810382629" target="_blank" rel="noopener noreferrer">
-        愛のかたまり
-      </a>
-
-      <p class="song-artist">KinKi Kids</p>
-
-      <p class="song-note">
-        あまりに愛が大きすぎると　失うことを思ってしまうの <br>
-        自分がもどかしい　今だけを見て生きていればいいのにね<br>
-        ……<br>
-        子供みたいにあまえる顔も　急に男らしくなる顔も<br>
-        あたしにはすべてが宝物　幾度となく見させて<br>
-      </p>
-    </div>
-
-  </div>
-
-
-  <!-- =========================
-       REN
-  ========================== -->
-
-  <div class="song-group">
-    <h3 class="song-group-title ren-song-title">REN</h3>
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E3%83%90%E3%83%AA%E3%82%A2/1811935219?i=1811935670" target="_blank" rel="noopener noreferrer">
-        バリア
-      </a>
-
-      <p class="song-artist">SixTONES</p>
-
-      <p class="song-note">
-        お前のその胸の中塊みたいな不安も<br>
-        抱えたままそれも全部包み込んでやるよ<br>
-        ……<br>
-        誰ひとり触れさせやしない　その指も頬も髪も全て<br>
-        何一つ奪わせやしない　笑顔も涙もこの腕の中で<br>
-        ……<br>
-        何回も言わせんな　迷いも不安も捨てんな<br>
-        辛えなら強がらず素直になりな<br>
-      </p>
-    </div>
-
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E3%83%9E%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%AA%E3%83%BC/6785734869?i=6785734870" target="_blank" rel="noopener noreferrer">
-        マイオンリー
-      </a>
-
-      <p class="song-artist">SixTONES</p>
-
-      <p class="song-note">
-        Oh あなたのそう、全てが愛おしんだよBaby<br>
-        もう俺しかいないって言わせたい<br>
-        ……<br>
-        愛すたび　増える誓い　不器用なままきみ抱きしめたい<br>
-        これ以上何も望まないから　ただ俺のそばにいて欲しい<br>
-      </p>
-    </div>
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E7%BD%AA%E3%81%A8%E7%BD%B0%E3%81%A8%E9%9B%A8%E3%81%A8%E3%82%AD%E3%82%B9-%E4%BD%90%E9%87%8E%E5%8B%87%E6%96%97-%E5%90%89%E7%94%B0%E4%BB%81%E4%BA%BA/6793456209?i=6793456212" target="_blank" rel="noopener noreferrer">
-        罪と罰と雨とキス
-      </a>
-
-      <p class="song-artist">M!LK（佐野勇斗・吉田仁人）</p>
-
-      <p class="song-note">
-        君を 君を 愛してる　罪と罰と雨とキス<br>
-        君と 君と 逃げ果せたいのに<br>
-        運命にはりつけられたまま　動けない<br>
-        どうか何も言わないで<br>
-        愚かな僕の吐息ごと　裁いてよ<br>
-      </p>
-    </div>
-
-  </div>
-
-
-  <!-- =========================
-       CONON
-  ========================== -->
-
-  <div class="song-group">
-    <h3 class="song-group-title neruko-song-title">CONON</h3>
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E6%9C%AC%E8%83%BD/1385305936?i=1385306081" target="_blank" rel="noopener noreferrer">
-        本能
-      </a>
-
-      <p class="song-artist">椎名林檎</p>
-
-      <p class="song-note">
-        約束は要らないわ　果たされないことなど大嫌いなの<br>
-        ずっと繋がれて居たいわ　朝が来ない窓辺を求めているの<br>
-        気紛れを許して　今更なんて思わずに急かしてよ<br>
-        もっと中迄入って　あたしの衝動を突き動かしてよ<br>
-      </p>
-    </div>
-
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/boy/1595509127?i=1595509128" target="_blank" rel="noopener noreferrer">
-        boy
-      </a>
-
-      <p class="song-artist">reol</p>
-
-      <p class="song-note">
-        君のためいつだって　君に似合いたかったんだ<br>
-        なんでもできる君を思えば　理想すら邪魔だった<br>
-        君が笑うならなんだって　道化にだってなりたくて<br>
-        
-      </p>
-    </div>
-
-    <div class="song-item">
-      <a class="song-title" href="https://music.apple.com/jp/album/%E6%81%8B%E6%B6%99/1810382628?i=1810383056" target="_blank" rel="noopener noreferrer">
-        恋涙
-      </a>
-
-      <p class="song-artist">KinKi Kids</p>
-
-      <p class="song-note">
-        誰かのことを　思える心がある<br>
-        だから怖いの　幸せはいつも死角狙ってる<br>
-        ねぇ…恋涙　二度と帰ることなく銀河の果て<br>
-        堕ちないで　輝いてて　夜にもたれていて<br>
-      </p>
-    </div>
-
-  </div>
-
-</section>
-  
-<div class="chapter-title chapter-gallery" id="gallery">
-  <span class="chapter-number">06</span>
-  <h2>GALLERY</h2>
-  <p>Illustrations</p>
-</div>
-
-
-<!-- =========================
-     SPECIAL THANKS
-========================== -->
-
-<section class="card special-thanks-card">
-
-  <div class="special-thanks-heading">
-    <span>SPECIAL THANKS</span>
-    <p>Illustrated by くるち 様</p>
-  </div>
-
-  <div class="special-gallery">
-
-    <a href="images/special01.JPG" class="lightbox-trigger" data-group="special">
-      <img src="images/special01.JPG" alt="Special Illustration 01" loading="lazy">
-    </a>
-
-    <a href="images/special02.JPG" class="lightbox-trigger" data-group="special">
-      <img src="images/special02.JPG" alt="Special Illustration 02" loading="lazy">
-    </a>
-
-    <a href="images/special03.JPG" class="lightbox-trigger" data-group="special">
-      <img src="images/special03.JPG" alt="Special Illustration 03" loading="lazy">
-    </a>
-
-    <a href="images/special04.JPG" class="lightbox-trigger" data-group="special">
-      <img src="images/special04.JPG" alt="Special Illustration 04" loading="lazy">
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     NORMAL GALLERY
-========================== -->
-
-<section class="card gallery-card">
-
-  <div class="gallery">
-
-    <figure class="gallery-item">
-      <a href="images/01.jpg" class="lightbox-trigger" data-group="gallery">
-        <img src="images/01.jpg" alt="Illustration 01" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/02.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/02.PNG" alt="Illustration 02" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/03.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/03.PNG" alt="Illustration 03" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/04.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/04.PNG" alt="Illustration 04" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/05.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/05.PNG" alt="Illustration 05" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/06.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/06.PNG" alt="Illustration 06" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/07.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/07.PNG" alt="Illustration 07" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/08.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/08.PNG" alt="Illustration 08" loading="lazy">
-      </a>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="images/09.PNG" class="lightbox-trigger" data-group="gallery">
-        <img src="images/09.PNG" alt="Illustration 09" loading="lazy">
-      </a>
-    </figure>
-
-  <figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/A057E548-424C-4C46-8714-952A1BBD5690.png"><img src="images/A057E548-424C-4C46-8714-952A1BBD5690.png" alt="Illustration 10" loading="lazy"></a></figure></div>
-
-</section>
-
-  <!-- =========================
-     END / THANK YOU
-========================== -->
-
-<section class="ending">
-
-  <div class="ending-ornament">◇</div>
-
-  <p class="ending-title">
-    THANK YOU FOR READING
-  </p>
-
-  <p class="ending-text">
-    ご覧いただきありがとうございました。
-  </p>
-
-  <a href="#top" class="back-to-top">
-    BACK TO TOP
-  </a>
-
-</section>
-  
-</main>
-
-  <!-- =========================
-       OUR STORIES / DETAIL POPUP
-  ========================== -->
-  <dialog class="story-record-modal" id="story-record-modal" aria-labelledby="story-record-title">
-    <div class="story-record-dialog">
-      <button type="button" class="story-record-close" id="story-record-close" aria-label="詳細を閉じる">×</button>
-      <p class="story-record-meta" id="story-record-meta"></p>
-      <h2 class="story-record-title" id="story-record-title"></h2>
-      <div class="story-record-content" id="story-record-content"></div>
-    </div>
-  </dialog>
-
-  <div class="story-time-veil" id="story-time-veil" aria-hidden="true">
-    <p id="story-time-label">PRESENT RECORD CLOSED</p>
-  </div>
-
-  <div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightbox-close" aria-label="閉じる">×</button>
-
-  <button class="lightbox-prev" id="lightbox-prev" aria-label="前の画像">‹</button>
-
-  <div class="lightbox-content">
-    <img id="lightbox-image" src="" alt="">
-  </div>
-
-  <button class="lightbox-next" id="lightbox-next" aria-label="次の画像">›</button>
-</div>
-
- <!-- =========================
-     SECRET ACCESS
-========================== -->
-
-<div class="secret-gate" id="secret-gate" aria-hidden="true">
-
-  <!-- 最初に出る画面 -->
-  <div class="secret-access" id="secret-access">
-    <p>ACCESS GRANTED</p>
-  </div>
-
-
-  <!-- 年齢確認 -->
-  <div class="secret-age" id="secret-age" hidden="">
-
-    <p class="secret-terminal-title">
-      PRIVATE ARCHIVE
-    </p>
-
-    <p class="secret-question">
-      &gt; あなたは18歳以上ですか？ [Y/N]
-    </p>
-
-    <form id="secret-form">
-
-      <div class="secret-input-row">
-        <span>&gt;</span>
-
-        <input type="text" id="secret-answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="3" aria-label="年齢確認の回答">
-      </div>
-
-      <button type="submit" class="secret-enter">
-        ENTER
-      </button>
-
-    </form>
-
-    <p class="secret-message" id="secret-message"></p>
-
-  </div>
-
-</div>
-  
-  <script src="./script.js?v=7"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</body></html>
+<script src="stories.js"></script>
+<script src="dialogues.js?v=all4-1"></script>
+<script>
+  "use strict";
+  // ────────────────────────────────────────────────
+  // ★ セリフ編集：通常は各場所、unlockは指定Lvから追加される特別なセリフです。
+  // ────────────────────────────────────────────────
+  const LINES = {
+    hair: ["……おい、髪ぐしゃぐしゃにすんな。", "なんだよ。撫でたいなら、先に言えって。", "……そんなに触り心地いいか？"],
+    face: ["近いって。……いや、離れろとは言ってねえけど。", "……俺の顔、そんなに面白いかよ。"],
+    eyes: ["……目、合わせてくるんじゃねえよ。", "そんなに見つめんな。……落ち着かねえ。", "……何か言いてえことでもあんのか。"],
+    cheek: ["……頬、つつくなって。", "……お前、結構遠慮ねえよな。", "なに。そんなに俺の反応が見たいのかよ。"],
+    lips: ["……っ、なんだよ。", "おい。……分かっててやってんのか？"],
+    hand: ["……手、繋ぎたいのか？", "ほら。……握るなら、ちゃんと握れ。", "お前の手、あったけえな。"],
+    shoulder: ["……肩？ 何かついてるか？", "そんなに気になるなら、隣来いよ。", "……別に、寄りかかってもいいけど。"],
+    uniform: ["服が気になるのか？ ……変なとこ触んなよ。", "似合ってる？ ……そうかよ", "……そんなにじろじろ見んな。"],
+    other: ["……ん？ どうした。", "お前、さっきから落ち着きねえな。", "何か言いたいことでもあんのか？"],
+    talk: ["今日、何してたんだよ。……別に、気になっただけだろ。", "暇なら、もう少しここにいろ。", "ちゃんと飯食ったか？ ……ならいい。"]
+  };
+  const UNLOCK = [
+    {level:2,zone:"hair",text:"……別に、撫でられんのが嫌なわけじゃねえ。"},
+    {level:3,zone:"hand",text:"……ほら、こっち来い。手、離すなよ。"},
+    {level:3,zone:"cheek",text:"……お前に触られんの、もう慣れちまった。"},
+    {level:4,zone:"eyes",text:"……そんな顔で見んな。"},
+    {level:5,zone:"talk",text:"……お前が来るの、待ってた。"},
+    {level:6,zone:"lips",text:"……近くにいてくれりゃ、それでいい。"},
+    {level:7,zone:"hand",text:"手、離したくねえ。……今だけは。"}
+  ];
+
+  // ── セリフ管理ファイル（dialogues.js）があれば、通常／親密度セリフに反映 ──
+  // ファイルが存在しなくても、上の LINES / UNLOCK が従来どおり使えます。
+  // セリフを増やすときは「ren-dialogue-editor.html」から dialogues.js を書き出してください。
+  if(window.REN_DIALOGUES && typeof window.REN_DIALOGUES === "object") {
+    const custom=window.REN_DIALOGUES;
+    if(custom.normal && typeof custom.normal === "object") {
+      Object.keys(LINES).forEach(zone=>{
+        if(Array.isArray(custom.normal[zone])) {
+          LINES[zone]=custom.normal[zone]
+            .filter(line=>typeof line==="string" && line.trim())
+            .map(line=>line.slice(0,2000));
+        }
+      });
+    }
+    if(Array.isArray(custom.unlock)) {
+      const allowedZones=new Set(Object.keys(LINES));
+      UNLOCK.splice(0,UNLOCK.length,...custom.unlock.filter(item=>
+        item && Number.isInteger(item.level) && item.level>=2 && item.level<=50
+        && allowedZones.has(item.zone) && typeof item.text==="string" && item.text.trim()
+      ).map(item=>({level:item.level,zone:item.zone,text:item.text.slice(0,2000)})));
+    }
+  }
+  const RAPID = {
+    hair:"……何回撫でりゃ気が済むんだよ！", face:"……っおい、近え！", eyes:"あんま調子乗んなよ。",
+    cheek:"おい、何回つつくんだ。……っ、くそ。", lips:"……おい。わざとだろ。", hand:"分かった、分かったから。……手、貸せよ。",
+    shoulder:"何回叩くんだよ、呼べば聞こえる。",uniform:"服がそんなに珍しいかよ。",other:"……お前、俺で遊んでんだろ。",talk:"……せっかちだな、お前。"
+  };
+  const HOLD = {
+    hair:"……ずいぶん長く撫でてくれるじゃねえか。", face:"……そんな触り方されたら、動けねえだろ。", eyes:"……まだ、見てるつもりかよ。",
+    cheek:"……あったけえな、お前の手。", lips:"……それ以上は、知らねえからな。", hand:"……ん。しばらくこのままでいろよ。",
+    shoulder:"……なんだよ。甘えたいのか？",uniform:"……そんなに掴んで、離したくねえのか？",other:"……おい。ここにいるって。"
+  };
+  // ── 連打・長押しも dialogues.js から読み込む ──
+  // 旧形式の一文（文字列）も配列に変換し、複数候補をランダム表示できます。
+  for(const zone of Object.keys(RAPID)) RAPID[zone]=[RAPID[zone]];
+  for(const zone of Object.keys(HOLD)) HOLD[zone]=[HOLD[zone]];
+  function applySpecialLines(target,source){
+    if(!source || typeof source!=="object" || Array.isArray(source))return;
+    for(const zone of Object.keys(LINES)){
+      if(!Object.prototype.hasOwnProperty.call(source,zone))continue;
+      const value=source[zone];
+      const pool=Array.isArray(value)?value:(typeof value==="string"?[value]:null);
+      if(pool!==null)target[zone]=pool.filter(line=>typeof line==="string" && line.trim())
+        .map(line=>line.slice(0,2000));
+    }
+  }
+  if(window.REN_DIALOGUES && typeof window.REN_DIALOGUES==="object"){
+    applySpecialLines(RAPID,window.REN_DIALOGUES.rapid);
+    applySpecialLines(HOLD,window.REN_DIALOGUES.hold);
+  }
+  const NAMES = {hair:"頭",face:"顔",eyes:"目",cheek:"頬",lips:"口元",hand:"手",shoulder:"肩",uniform:"服",other:"背景",talk:"会話",gift:"プレゼント",login:"ログイン"};
+  // ★ 画像変更：同じフォルダにren2.png、ren3.pngを追加すると、メニューで選べます。
+  // 構図が違う画像ではタップ位置の調整が必要になる場合があります。
+  const IMAGES = [
+    {id:"default",file:"ren.jpg",name:"軍服（白）",note:"最初のイラスト"},
+    {id:"second",file:"ren2.png",name:"スーツ（黒）",note:"ren2.png を追加"},
+    {id:"third",file:"ren3.png",name:"タキシード（白）",note:"ren3.png を追加"}
+  ];
+  // ★ 動くホーム画面：親密度LV.5で解放。数字だけ変更すると解放レベルを調整できます。
+  const MOTION_UNLOCK_LEVEL=5;
+  const MOTION={id:"motion",file:"ren-motion.mp4",poster:"ren-motion-poster.jpg",name:"軍服（モーション）"};
+  // ── 画像別のタップ判定 ──
+  // ゲームをGitHubで公開する際、tap-zones.jsonも一緒にアップロードしてください。
+  // 画像の座標は「元画像の左上を0%、右下を100%」とする割合です。
+  // 設定ファイルがない場合も最初の画像では基本的な判定が使えます。
+  const DEFAULT_TOUCH_ZONES = [{"zone":"shoulder","shape":"ellipse","x":12.7,"y":30,"w":29,"h":51},{"zone":"shoulder","shape":"ellipse","x":67.5,"y":37,"w":30,"h":49},{"zone":"uniform","shape":"rect","x":35,"y":63,"w":45,"h":28},{"zone":"hair","shape":"ellipse","x":27.5,"y":0,"w":55,"h":43},{"zone":"face","shape":"ellipse","x":37,"y":34,"w":37,"h":35},{"zone":"eyes","shape":"ellipse","x":39,"y":36,"w":31,"h":10},{"zone":"cheek","shape":"ellipse","x":39.5,"y":45,"w":12.5,"h":13},{"zone":"cheek","shape":"ellipse","x":59.7,"y":44,"w":12,"h":14},{"zone":"lips","shape":"ellipse","x":47.5,"y":54,"w":14.5,"h":10},{"zone":"hand","shape":"ellipse","x":36,"y":76,"w":37,"h":24}];
+  const VALID_ZONES = new Set(["hair","face","eyes","cheek","lips","hand","shoulder","uniform"]);
+  let touchSettings = {images:{default:{zones:DEFAULT_TOUCH_ZONES}}};
+  let imageSize = {width:1280,height:960};
+  let imageRenderToken=0;
+  const SVG_NS="http://www.w3.org/2000/svg";
+  function validHotspots(items){
+    if(!Array.isArray(items))return [];
+    return items.slice(0,100).filter(item=>{
+      if(!item || !VALID_ZONES.has(item.zone) || !["ellipse","rect"].includes(item.shape))return false;
+      return ["x","y","w","h"].every(key=>typeof item[key]==="number"&&Number.isFinite(item[key]))
+          && item.x>=0 && item.y>=0 && item.w>0 && item.h>0
+          && item.x+item.w<=100.001 && item.y+item.h<=100.001;
+    });
+  }
+  async function loadTouchSettings(){
+    try {
+      const response=await fetch("tap-zones.json",{cache:"no-store"});
+      if(!response.ok)throw new Error("設定ファイルなし");
+      const config=await response.json();
+      if(config.version!==1 || !config.images || typeof config.images!=="object")throw new Error("設定形式が違います");
+      const cleaned={};
+      Object.entries(config.images).forEach(([id,item])=>{
+        if(!/^[a-zA-Z0-9_-]{1,40}$/.test(id)||!item||typeof item!=="object")return;
+        cleaned[id]={zones:validHotspots(item.zones)};
+        const file=typeof item.file==="string"?item.file:"";
+        const name=typeof item.name==="string"?item.name:"";
+        // 外部URLではなく、ゲームに置いた画像ファイルのみ読み込みます。
+        if(/^[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/i.test(file)){
+          const existing=IMAGES.find(image=>image.id===id);
+          if(existing){existing.file=file;if(name)existing.name=name.slice(0,40);}
+          else IMAGES.push({id,file,name:name.slice(0,40)||id,note:"追加画像"});
+        }
+      });
+      touchSettings={images:cleaned};
+    }catch(error){
+      // file:// でローカルプレビューするときや未設定のときの保険です。
+      console.info("tap-zones.json: 初期設定を使用します",error.message);
+    }
+  }
+  // タップ領域の優先度。後に置いた小さい部位が上に重なる設計。
+  const ZONE_ORDER={shoulder:0,uniform:1,hair:2,face:3,eyes:4,cheek:5,lips:6,hand:7};
+  function drawTouchZones(){
+    const svg=$("art"), layer=$("touchAreas"), hints=$("touchHints");
+    const width=imageSize.width, height=imageSize.height;
+    svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
+    $("characterImage").setAttribute("width",width);
+    $("characterImage").setAttribute("height",height);
+    layer.replaceChildren();hints.replaceChildren();
+    const fallback=document.createElementNS(SVG_NS,"rect");
+    fallback.setAttribute("x",0);fallback.setAttribute("y",0);
+    fallback.setAttribute("width",width);fallback.setAttribute("height",height);
+    fallback.setAttribute("class","touch-zone");fallback.dataset.zone=game.imageId===MOTION.id?"talk":"other";
+    layer.append(fallback);
+    const record=touchSettings.images[game.imageId];
+    const zones=game.imageId===MOTION.id?[]:(record && Array.isArray(record.zones)?record.zones:game.imageId==="default"?DEFAULT_TOUCH_ZONES:[]);
+    [...zones].sort((a,b)=>ZONE_ORDER[a.zone]-ZONE_ORDER[b.zone]).forEach(item=>{
+      const x=item.x/100*width,y=item.y/100*height,w=item.w/100*width,h=item.h/100*height;
+      const shape=document.createElementNS(SVG_NS,item.shape);
+      if(item.shape==="ellipse"){
+        shape.setAttribute("cx",x+w/2);shape.setAttribute("cy",y+h/2);
+        shape.setAttribute("rx",w/2);shape.setAttribute("ry",h/2);
+      }else{shape.setAttribute("x",x);shape.setAttribute("y",y);shape.setAttribute("width",w);shape.setAttribute("height",h);}
+      shape.setAttribute("class","touch-zone");shape.dataset.zone=item.zone;layer.append(shape);
+      const marker=shape.cloneNode(false);
+      marker.removeAttribute("data-zone");marker.removeAttribute("class");hints.append(marker);
+      const label=document.createElementNS(SVG_NS,"text");
+      label.setAttribute("x",x+w/2);label.setAttribute("y",y+h/2+Math.min(8,height/100));
+      label.setAttribute("font-size",Math.min(24,width/48));
+      label.textContent=NAMES[item.zone]||item.zone;hints.append(label);
+    });
+  }
+  function refreshCharacterImage(file){
+    const token=++imageRenderToken;
+    const img=new Image();
+    img.onload=()=>{
+      if(token!==imageRenderToken)return;
+      imageSize={width:img.naturalWidth,height:img.naturalHeight};
+      drawTouchZones();
+    };
+    img.onerror=()=>{if(token===imageRenderToken)drawTouchZones();};
+    img.src=file;
+  }
+
+  const GIFTS = [
+    {id:"coffee",name:"缶コーヒー",icon:"☕",price:25,xp:12,level:1,lines:["……コーヒー？ ああ、助かる。ありがとよ。", "俺の分か。……ありがとな。"]},
+    {id:"bandage",name:"絆創膏",icon:"✚",price:35,xp:16,level:1,lines:["……よく気づいたな。……大した傷じゃねえよ。", "お前、変なとこ気が利くよな。……ありがと。"]},
+    {id:"charm",name:"小さなお守り",icon:"✦",price:70,xp:26,level:3,lines:["……俺に？ ……分かった。大事にする。", "似合うかは知らねえけど……持っとくよ。"]},
+    {id:"rose",name:"赤い薔薇",icon:"❀",price:90,xp:34,level:4,lines:["……これ、俺にか？ ……お前、ほんとずるいな。", "……花なんか貰うと思わなかった。ありがと。"]}
+  ];
+  // ── 親密度 LV.1〜50 ──
+  // LV.1〜10の必要XPは以前と同じ。LV.11〜50は少しずつ必要XPが増えます。
+  // LEVELS[i] は LV.(i+1) に到達するための累計XPです。
+  const LEVELS = (()=>{
+    const thresholds=[0,30,75,140,230,350,500,680,890,1130];
+    for(let lv=11;lv<=50;lv++){
+      const need=Math.min(350,250+(lv-11)*10);
+      thresholds.push(thresholds[thresholds.length-1]+need);
+    }
+    return thresholds;
+  })();
+  const STORAGE_KEY = "rnnr-ren-private-room-v2";
+  const OLD_KEY = "rnnr-ren-private-room-v1";
+  const $ = id => document.getElementById(id);
+  const fresh = () => ({xp:0,coins:100,history:[],lastLogin:"",imageId:"default",theme:"wine",effects:true,typing:true,hints:false,playerName:"ユーザー",renBirthday:"",storyCompleted:{},storySessions:{}});
+  function loadSave() {
+    const original = fresh();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        return {...original,...saved,xp:Math.max(0,Number(saved.xp)||0),coins:Math.max(0,Number(saved.coins)||0),history:Array.isArray(saved.history)?saved.history.slice(0,40):[]};
+      }
+      const old = JSON.parse(localStorage.getItem(OLD_KEY) || "null");
+      if (old && typeof old === "object") {
+        original.xp = Math.max(0,Math.min(100,Number(old.affection)||0));
+        original.history = Array.isArray(old.history)?old.history.slice(0,40):[];
+      }
+    } catch (_) { /* 保存が利用不可でもプレイ可能 */ }
+    return original;
+  }
+  // 名前は各プレイヤーのブラウザに保存されます。未設定なら「ユーザー」。
+  function normalizedPlayerName(value){
+    const name=String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim();
+    return Array.from(name).slice(0,12).join("") || "ユーザー";
+  }
+  let game = loadSave();
+  game.playerName=normalizedPlayerName(game.playerName);
+  // 誕生日はプレイヤーごとに保存する任意の月日。過去データは未設定として引き継ぎます。
+  game.renBirthday=(typeof game.renBirthday==="string" && /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(game.renBirthday))?game.renBirthday:"";
+  function playerText(text){
+    return String(text ?? "").replace(/\{\{player\}\}/g,()=>game.playerName);
+  }
+  if(!game.storyCompleted || typeof game.storyCompleted!=="object")game.storyCompleted={};
+  if(!game.storySessions || typeof game.storySessions!=="object")game.storySessions={};
+  if(game.imageId===MOTION.id && level()<MOTION_UNLOCK_LEVEL){game.imageId="default";}
+  let availableImages = new Set(["default"]);
+  let previous = {};
+  let typeTimer = null, fullLine = "", toastTimer = null, pressTimer = null, downPoint = null, suppressClickUntil = 0;
+  let combo = {zone:"",count:0,time:0};
+  function save() { try {localStorage.setItem(STORAGE_KEY,JSON.stringify(game));}catch(_){} }
+  function today() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+  function level() { let lv=1; LEVELS.forEach((needed,i)=>{if(game.xp>=needed)lv=i+1;});return lv; }
+  function renderStats() {
+    const lv=level(), base=LEVELS[lv-1], end=LEVELS[lv];
+    $("level").textContent="LV. "+String(lv).padStart(2,"0");
+    $("xpText").textContent=lv===LEVELS.length ? `${game.xp} / MAX` : `${game.xp-base} / ${end-base}`;
+    $("xpFill").style.width=lv===LEVELS.length ? "100%" : (100*(game.xp-base)/(end-base))+"%";
+    $("coin").textContent="◈ "+game.coins;
+    const done=game.lastLogin===today();
+    $("dailyBtn").textContent=done?"DAILY ✓":"DAILY ●";
+    $("dailyBtn").classList.toggle("claimed",done);
+  }
+  function addXp(amount) {
+    const before=level(); game.xp+=amount; const after=level(); renderStats(); save();
+    if(after>before) {
+      if(before<MOTION_UNLOCK_LEVEL && after>=MOTION_UNLOCK_LEVEL){
+        toast(`LV.${after}達成！ 「軍服（モーション）」が画像メニューに解放されました`);
+      }else{
+        const newLineUnlocked=UNLOCK.some(item=>item.level>before && item.level<=after);
+        toast(newLineUnlocked
+          ? `親密度 LV.${after} にアップ！ 新しいセリフが解放されました`
+          : `親密度 LV.${after} にアップ！`);
+      }
+    }
+  }
+  function pick(list,key) {
+    if(!list || !list.length)return "……ん？";
+    const alternatives=list.filter(text=>text!==previous[key]);
+    const pool=alternatives.length?alternatives:list;
+    const text=pool[Math.floor(Math.random()*pool.length)]; previous[key]=text;return text;
+  }
+  function drawLine(text) {
+    text=playerText(text);
+    fullLine=text;
+    if(typeTimer!==null) {clearInterval(typeTimer);typeTimer=null;}
+    if(!game.typing) {$("line").textContent=text;return;}
+    const chars=Array.from(text); let n=0; $("line").textContent="";
+    typeTimer=setInterval(()=>{n=Math.min(n+2,chars.length);$("line").textContent=chars.slice(0,n).join("");if(n>=chars.length){clearInterval(typeTimer);typeTimer=null;}},30);
+  }
+  function record(zone,text) {
+    game.history.unshift({zone:NAMES[zone]||zone,text,time:new Date().toLocaleString("ja-JP",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})});
+    game.history=game.history.slice(0,40);save();
+  }
+  function say(zone,text,label) { $("actionName").textContent=label||`TOUCH · ${NAMES[zone]||zone}`;drawLine(text);record(zone,playerText(text)); }
+  function toast(text) {
+    const el=$("toast"); el.textContent=text; el.classList.add("show");
+    if(toastTimer)clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
+  }
+  function sparkle(x,y,label) {
+    const r=$("scene").getBoundingClientRect(), sx=x-r.left, sy=y-r.top;
+    if(game.effects) {
+      const ring=document.createElement("span");ring.className="ripple";ring.style.left=sx+"px";ring.style.top=sy+"px";$("scene").append(ring);
+      setTimeout(()=>ring.remove(),700);
+    }
+    const f=document.createElement("span"); f.className="float";f.textContent=label; f.style.left=Math.max(70,Math.min(sx,r.width-70))+"px";f.style.top=Math.max(30,Math.min(sy,r.height-20))+"px";$("scene").append(f);
+    setTimeout(()=>f.remove(),1150);
+  }
+  function interact(zone,kind,x,y) {
+    if($("intro").hidden===false || $("loginModal").hidden===false || $("backdrop").hidden===false)return;
+    const now=Date.now();
+    if(kind==="tap"){
+      combo.count=combo.zone===zone && now-combo.time<1650 ? combo.count+1 : 1;
+      combo.zone=zone;combo.time=now;
+    }else{combo={zone:"",count:0,time:0};}
+    const unlocked=UNLOCK.filter(item=>item.zone===zone && level()>=item.level).map(item=>item.text);
+    let text;
+    const regular=[...(LINES[zone]||LINES.other),...unlocked];
+    if(kind==="hold"){
+      const pool=HOLD[zone]||[];
+      text=pick(pool.length?pool:regular,"hold:"+zone);
+    }else if(kind==="tap" && combo.count>0 && combo.count%4===0){
+      const pool=RAPID[zone]||[];
+      text=pick(pool.length?pool:regular,"rapid:"+zone);
+    }else text=pick(regular,zone);
+    const gain=kind==="hold"?3:2;
+    say(zone,text,kind==="hold"?`LONG TOUCH · ${NAMES[zone]}`:undefined);
+    addXp(gain);
+    sparkle(x,y,`♡ +${gain} · ${NAMES[zone]}`);
+  }
+  function talk() {
+    if(typeTimer!==null){clearInterval(typeTimer);typeTimer=null;$("line").textContent=fullLine;return;}
+    const pool=[...LINES.talk,...UNLOCK.filter(item=>item.zone==="talk"&&level()>=item.level).map(item=>item.text)];
+    say("talk",pick(pool,"talk"),"HOME · TALK");addXp(2);
+  }
+  $("art").addEventListener("click",event=>{
+    if(Date.now()<suppressClickUntil)return;
+    const zone=event.target.closest("[data-zone]");if(zone)interact(zone.dataset.zone,"tap",event.clientX,event.clientY);
+  });
+  $("art").addEventListener("pointerdown",event=>{
+    const target=event.target.closest("[data-zone]");if(!target)return;
+    clearTimeout(pressTimer); downPoint={x:event.clientX,y:event.clientY,zone:target.dataset.zone};
+    pressTimer=setTimeout(()=>{ if(!downPoint)return;suppressClickUntil=Date.now()+850;interact(downPoint.zone,"hold",downPoint.x,downPoint.y);downPoint=null; },690);
+  });
+  $("art").addEventListener("pointermove",event=>{
+    if(downPoint && Math.hypot(downPoint.x-event.clientX,downPoint.y-event.clientY)>16){clearTimeout(pressTimer);downPoint=null;}
+  });
+  function stopHold(){clearTimeout(pressTimer);downPoint=null;}
+  $("art").addEventListener("pointerup",stopHold);
+  $("art").addEventListener("pointercancel",stopHold);
+  $("art").addEventListener("pointerleave",stopHold);
+  $("next").addEventListener("click",talk);
+  $("navHome").addEventListener("click",()=>{closeSheet();talk();});
+  const NAV=["navHome","navGift","navImages","navStory","navLog","navSettings"];
+  function markNav(id){NAV.forEach(n=>$(n).classList.toggle("active",n===id));}
+  function openSheet(title,navId) {$("sheetTitle").textContent=title;$("sheetBody").replaceChildren();$("backdrop").hidden=false;markNav(navId);}
+  function closeSheet(){ $("backdrop").hidden=true;markNav("navHome"); }
+  $("close").addEventListener("click",closeSheet);
+  $("backdrop").addEventListener("click",e=>{if(e.target===$("backdrop"))closeSheet();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("storyScreen").hidden)closeStory();else{$("loginModal").hidden=true;closeSheet();}}});
+  // ── プレゼント：コインを使って渡す ──
+  function renderGifts(){
+    openSheet("PRESENTS","navGift");
+    const body=$("sheetBody");
+    const lead=document.createElement("p");lead.className="subtext";lead.textContent="コインを使って蓮にプレゼントが送れます。親密度が上がり、専用のセリフが聞けます。コインは毎日のログインでもらえます。";body.append(lead);
+    const balance=document.createElement("div");balance.className="pill";balance.textContent="所持コイン ◈ "+game.coins;body.append(balance);
+    GIFTS.forEach(gift=>{
+      const locked=level()<gift.level;
+      const card=document.createElement("div");card.className="card";
+      const heading=document.createElement("h3");heading.textContent=`${gift.icon} ${gift.name}`;
+      const desc=document.createElement("p");desc.textContent=locked?`LV.${gift.level} で解放されます`:"渡すと、プレゼントごとの反応が見られます。";
+      const row=document.createElement("div");row.className="row";
+      const cost=document.createElement("span");cost.className="muted";cost.textContent=`◈ ${gift.price}　／　♡ +${gift.xp}`;
+      const button=document.createElement("button");button.className="action";button.type="button";
+      button.disabled=locked||game.coins<gift.price;
+      button.textContent=locked?"未解放":game.coins<gift.price?"コイン不足":"プレゼントする";
+      button.addEventListener("click",()=>{
+        if(level()<gift.level||game.coins<gift.price)return;
+        game.coins-=gift.price;const text=pick(gift.lines,gift.id);say("gift",text,`PRESENT · ${gift.name}`);addXp(gift.xp);save();
+        closeSheet();toast(`${gift.name}をプレゼントしました　♡ +${gift.xp}`);
+      });
+      row.append(cost,button);card.append(heading,desc,row);body.append(card);
+    });
+  }
+  $("navGift").addEventListener("click",renderGifts);
+  // ── 画像ギャラリー：ファイルの存在を調べ、実在する画像のみ選択可 ──
+  function loadImageOptions(){
+    IMAGES.forEach(item=>{
+      const img=new Image();img.onload=()=>{availableImages.add(item.id);if(game.imageId===item.id)switchImage(item.id);if(!$("backdrop").hidden && $("sheetTitle").textContent==="ILLUSTRATIONS")renderImages();};
+      img.onerror=()=>{if(game.imageId===item.id && item.id!=="default"){game.imageId="default";switchImage("default");}};
+      img.src=item.file;
+    });
+  }
+  // 動画再生：iPhone Safari対応のため無音・インライン再生。
+  const homeVideo=$("characterVideo");
+  homeVideo.addEventListener("error",()=>{
+    if(game.imageId!==MOTION.id)return;
+    switchImage("default");
+    toast("動画を読み込めませんでした。ren-motion.mp4 をGitHubに追加してください。");
+  });
+  function playHomeVideo(){
+    if(game.imageId!==MOTION.id || !$("intro").hidden || document.hidden)return;
+    const started=homeVideo.play();
+    if(started && typeof started.catch==="function")started.catch(()=>{});
+  }
+  function switchImage(id){
+    // 動画は親密度が条件に届いたプレイヤーだけ選択できます。
+    if(id===MOTION.id){
+      if(level()<MOTION_UNLOCK_LEVEL)return;
+      game.imageId=MOTION.id;
+      ++imageRenderToken; // 直前の画像読込イベントを無効化
+      imageSize={width:640,height:480};
+      $("characterImage").style.visibility="hidden";
+      $("scene").style.setProperty("--photo",`url('${MOTION.poster}')`);
+      homeVideo.hidden=false;
+      if(!homeVideo.getAttribute("src")){
+        homeVideo.src=MOTION.file;
+        homeVideo.load();
+      }
+      drawTouchZones();
+      save();
+      playHomeVideo();
+      return;
+    }
+    const image=IMAGES.find(item=>item.id===id)||IMAGES[0];
+    if(!availableImages.has(image.id)&&image.id!=="default")return;
+    homeVideo.pause();
+    homeVideo.hidden=true;
+    $("characterImage").style.visibility="visible";
+    game.imageId=image.id;
+    $("characterImage").setAttribute("href",image.file);
+    $("scene").style.setProperty("--photo",`url('${image.file}')`);
+    refreshCharacterImage(image.file);
+    save();
+  }
+  function renderImages(){
+    openSheet("ILLUSTRATIONS","navImages");
+    const body=$("sheetBody");
+    const desc=document.createElement("p");desc.className="subtext";
+    desc.textContent="ホーム画面に表示するイラストや、解放済みの動画を選択できます。";body.append(desc);
+    const gallery=document.createElement("div");gallery.className="gallery";
+    IMAGES.forEach(item=>{
+      const ready=availableImages.has(item.id),chosen=game.imageId===item.id;
+      const btn=document.createElement("button");btn.type="button";btn.className="gallery-option"+(chosen?" chosen":"");btn.disabled=!ready;
+      if(ready){const img=document.createElement("img");img.src=item.file;img.alt=item.name;btn.append(img);}
+      else{const placeholder=document.createElement("div");placeholder.className="placeholder";placeholder.textContent="画像未登録";btn.append(placeholder);}
+      const title=document.createElement("b");title.textContent=item.name+(chosen?" ✓":"");
+      const small=document.createElement("small");small.textContent=ready?(chosen?"選択中":"タップで切替"):item.note;
+      btn.append(title,small);btn.addEventListener("click",()=>{switchImage(item.id);renderImages();toast("表示するイラストを変更しました");});gallery.append(btn);
+    });
+    const unlocked=level()>=MOTION_UNLOCK_LEVEL;
+    const movieBtn=document.createElement("button");movieBtn.type="button";
+    movieBtn.className="gallery-option"+(!unlocked?" movie-locked":"")+(game.imageId===MOTION.id?" chosen":"");
+    movieBtn.disabled=!unlocked;
+    const cover=document.createElement("div");cover.className="movie-cover";
+    const img=document.createElement("img");img.src=MOTION.poster;img.alt="動く蓮くんのプレビュー";
+    const badge=document.createElement("span");badge.textContent=unlocked?"MOVIE":"LOCKED";
+    cover.append(img,badge);
+    const title=document.createElement("b");title.textContent=MOTION.name+(game.imageId===MOTION.id?" ✓":"");
+    const detail=document.createElement("small");
+    detail.textContent=unlocked?(game.imageId===MOTION.id?"再生中・タップで切替":"タップで再生 / 無音ループ"):`LV.${MOTION_UNLOCK_LEVEL}で解放`;
+    movieBtn.append(cover,title,detail);
+    movieBtn.addEventListener("click",()=>{
+      switchImage(MOTION.id);
+      renderImages();
+      toast("表示するイラストを変更しました");
+    });
+    gallery.append(movieBtn);
+    body.append(gallery);
+    const note=document.createElement("p");note.className="subtext";note.style.marginTop="13px";
+    note.textContent="※ 動画再生中は蓮の位置が動くため、画面全体をタップすると会話が進みます。静止画に戻すと、画像ごとの部位別タップ判定が使えます。";
+    body.append(note);
+  }
+  $("navImages").addEventListener("click",renderImages);
+
+  // ── 蓮のプロフィール：固定項目 + 誕生日のみ個別保存 ──
+  // ここを編集するとプロフィール本文を変更できます。{{player}} は設定画面の名前に変換します。
+  const REN_PROFILE = [
+    ["年齢", "22歳"],
+    ["身長", "180cm"],
+    ["一人称", "俺"],
+    ["二人称", "お前　{{player}}　律　伊織　奏斗"],
+    ["容姿", "赤黒い瞳、赤い瞳"],
+    ["立場", "追撃役／追跡担当"],
+    ["口調", "荒くて、真っ直ぐで、命令口調"]
+  ];
+  const REN_PERSONALITY = "強引に組み敷き、恐怖で涙を流す{{player}}の顔を眺めながら荒々しく暴くドS";
+  function birthdayText(value){
+    if(!value)return "未設定";
+    const [month,day]=value.split("-").map(Number);
+    return `${month}月${day}日`;
+  }
+  function renderProfile(){
+    openSheet("CHARACTER PROFILE","navHome");
+    const body=$("sheetBody");
+    const cover=document.createElement("div");cover.className="profile-cover";
+    const img=document.createElement("img");img.className="profile-picture";img.src="IMG_7059.jpg";img.alt="東雲 蓮";
+    const intro=document.createElement("div");intro.className="profile-intro";
+    const over=document.createElement("div");over.className="profile-label";over.textContent="PERSONAL DATA  /  REN";
+    const name=document.createElement("h3");name.textContent="東雲 蓮";
+    const reading=document.createElement("p");reading.className="profile-reading";reading.textContent="しののめ れん";
+    const role=document.createElement("div");role.className="profile-role";role.textContent="追撃役 / 追跡担当";
+    intro.append(over,name,reading,role);cover.append(img,intro);body.append(cover);
+    const rows=document.createElement("div");rows.className="profile-rows";
+    function addField(title,value){
+      const row=document.createElement("div");row.className="profile-row";
+      const term=document.createElement("div");term.className="profile-term";term.textContent=title;
+      const data=document.createElement("div");data.className="profile-value";data.textContent=playerText(value);
+      row.append(term,data);rows.append(row);
+      return data;
+    }
+    addField("名前","東雲 蓮（しののめ れん）");
+    addField("年齢","22歳");
+    addField("身長","180cm");
+    const birthdayField=addField("誕生日",birthdayText(game.renBirthday));
+    REN_PROFILE.slice(2).forEach(([title,value])=>addField(title,value));
+    body.append(rows);
+    const descriptionHeading=document.createElement("div");descriptionHeading.className="profile-label";
+    descriptionHeading.textContent="PERSONALITY";body.append(descriptionHeading);
+    const description=document.createElement("p");description.className="profile-notes";
+    description.textContent=playerText(REN_PERSONALITY);body.append(description);
+    const editor=document.createElement("div");editor.className="profile-date-card";
+    const dateTitle=document.createElement("div");dateTitle.className="profile-label";dateTitle.textContent="BIRTHDAY  /  誕生日を設定";
+    const dateHelp=document.createElement("p");dateHelp.textContent="蓮の誕生日はお好みの月日を設定できます。未設定のままでも遊べます。入力した誕生日はこのブラウザにだけ保存されます。";
+    const inputs=document.createElement("div");inputs.className="profile-date-options";
+    const monthSelect=document.createElement("select");monthSelect.setAttribute("aria-label","誕生月");
+    const daySelect=document.createElement("select");daySelect.setAttribute("aria-label","誕生日");
+    function option(value,label){const item=document.createElement("option");item.value=value;item.textContent=label;return item;}
+    monthSelect.append(option("","月を選択"));
+    for(let month=1;month<=12;month++)monthSelect.append(option(String(month),`${month}月`));
+    function refillDays(keepDay=""){
+      const month=Number(monthSelect.value);
+      const max=month?new Date(2024,month,0).getDate():31; // 2/29にも対応
+      daySelect.replaceChildren(option("","日を選択"));
+      for(let day=1;day<=max;day++)daySelect.append(option(String(day),`${day}日`));
+      if(keepDay && Number(keepDay)<=max)daySelect.value=String(Number(keepDay));
+    }
+    if(game.renBirthday)monthSelect.value=String(Number(game.renBirthday.slice(0,2)));
+    refillDays(game.renBirthday?game.renBirthday.slice(3):"");
+    monthSelect.addEventListener("change",()=>refillDays(daySelect.value));
+    inputs.append(monthSelect,daySelect);
+    const actions=document.createElement("div");actions.className="profile-date-actions";
+    const saveButton=document.createElement("button");saveButton.type="button";saveButton.className="action";saveButton.textContent="誕生日を保存";
+    saveButton.addEventListener("click",()=>{
+      if(!monthSelect.value || !daySelect.value){toast("月と日を選んでください");return;}
+      game.renBirthday=`${monthSelect.value.padStart(2,"0")}-${daySelect.value.padStart(2,"0")}`;
+      birthdayField.textContent=birthdayText(game.renBirthday);save();toast("誕生日を保存しました");
+    });
+    const clearButton=document.createElement("button");clearButton.type="button";clearButton.className="action secondary";clearButton.textContent="未設定に戻す";
+    clearButton.addEventListener("click",()=>{
+      game.renBirthday="";monthSelect.value="";refillDays();birthdayField.textContent="未設定";save();toast("誕生日を未設定にしました");
+    });
+    actions.append(saveButton,clearButton);editor.append(dateTitle,dateHelp,inputs,actions);body.append(editor);
+  }
+  $("profileBtn").addEventListener("click",renderProfile);
+
+  // ── 会話履歴・解放状況 ──
+  function renderRecords(){
+    openSheet("RECORDS","navLog");const body=$("sheetBody");
+    const title=document.createElement("div");title.className="smallheading";title.textContent="解放セリフ";body.append(title);
+    const clear=UNLOCK.filter(item=>level()>=item.level);
+    const info=document.createElement("p");info.className="subtext";info.textContent=`解放済み ${clear.length} / ${UNLOCK.length} 種類。親密度を上げると、触れたときのセリフが増えます。`;body.append(info);
+    UNLOCK.forEach(item=>{
+      const row=document.createElement("div");row.className="log-item";
+      const small=document.createElement("small");small.textContent=`LV.${item.level} · ${NAMES[item.zone]}`;
+      const text=document.createElement("div");text.textContent=level()>=item.level?item.text:"？？？（未解放）";
+      row.append(small,text);body.append(row);
+    });
+    const heading=document.createElement("div");heading.className="smallheading";heading.textContent="最近の会話（最大40件）";body.append(heading);
+    if(!game.history.length){const p=document.createElement("p");p.className="subtext";p.textContent="まだ会話履歴がありません。";body.append(p);}
+    game.history.forEach(item=>{
+      const row=document.createElement("div");row.className="log-item";
+      const small=document.createElement("small");small.textContent=(item.time||"")+" · "+(item.zone||"会話");
+      const txt=document.createElement("div");txt.textContent=item.text||"";row.append(small,txt);body.append(row);
+    });
+  }
+  $("navLog").addEventListener("click",renderRecords);
+  // ── 設定（テーマ・文字送り・エフェクト・タップ位置） ──
+  function syncSettings(){
+    document.documentElement.dataset.theme=game.theme;
+    $("art").classList.toggle("show-hints",!!game.hints);
+    save();
+  }
+  function settingToggle(parent,title,key){
+    const row=document.createElement("label");row.className="setting-row";
+    const text=document.createElement("span");text.textContent=title;
+    const input=document.createElement("input");input.type="checkbox";input.checked=!!game[key];
+    input.addEventListener("change",()=>{game[key]=input.checked;syncSettings();});
+    row.append(text,input);parent.append(row);
+  }
+  function renderSettings(){
+    openSheet("SETTINGS","navSettings");const body=$("sheetBody");
+    const returnLink=document.createElement("a");returnLink.className="action secondary wide";returnLink.style.cssText="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin:0 0 14px";returnLink.href="../";returnLink.textContent="rnnr に戻る";body.append(returnLink);
+    const p=document.createElement("p");p.className="subtext";p.textContent="ゲーム画面の表示を変更できます。設定と進行状況はこのブラウザに保存されます。";body.append(p);
+    // プレイヤー名の設定：未入力なら「ユーザー」、変更は自動保存。
+    const nameRow=document.createElement("div");nameRow.className="setting-row";
+    const nameLabel=document.createElement("label");nameLabel.htmlFor="playerNameInput";nameLabel.textContent="プレイヤー名";
+    const nameInput=document.createElement("input");nameInput.id="playerNameInput";
+    nameInput.type="text";nameInput.value=game.playerName;nameInput.maxLength=24;
+    nameInput.autocomplete="off";nameInput.setAttribute("aria-label","プレイヤー名");
+    nameInput.style.cssText="width:150px;max-width:50vw;min-width:0;background:#342231;color:#fff;border:1px solid #95717f;border-radius:5px;padding:8px;font-size:16px;font-family:inherit";
+    nameInput.addEventListener("input",()=>{game.playerName=normalizedPlayerName(nameInput.value);save();});
+    nameInput.addEventListener("blur",()=>{nameInput.value=game.playerName;});
+    nameRow.append(nameLabel,nameInput);body.append(nameRow);
+    const nameReset=document.createElement("button");nameReset.type="button";
+    nameReset.className="action secondary";nameReset.textContent="名前を『ユーザー』に戻す";
+    nameReset.addEventListener("click",()=>{game.playerName="ユーザー";nameInput.value=game.playerName;save();});
+    nameReset.style.marginBottom="8px";body.append(nameReset);
+    const nameHint=document.createElement("p");nameHint.className="subtext";
+    nameHint.textContent="シナリオ内の {{player}} が、ここで設定した名前に変わります。名前は端末・ブラウザごとに保存されます。";
+    body.append(nameHint);
+    const dialogueHint=document.createElement("p");dialogueHint.className="subtext";
+    dialogueHint.textContent="通常セリフ・親密度限定セリフは、別添のセリフ編集ツールから追加できます。最大親密度はLV.50です。";
+    body.append(dialogueHint);
+    const row=document.createElement("label");row.className="setting-row";
+    const lab=document.createElement("span");lab.textContent="UIカラー";
+    const select=document.createElement("select");
+    [["wine","深紅"],["ash","灰"],["gold","金"]].forEach(([v,label])=>{
+      const option=document.createElement("option");option.value=v;option.textContent=label;select.append(option);
+    });select.value=game.theme;
+    select.addEventListener("change",()=>{game.theme=select.value;syncSettings();});
+    row.append(lab,select);body.append(row);
+    settingToggle(body,"セリフの文字送り", "typing");
+    settingToggle(body,"タップエフェクト", "effects");
+    settingToggle(body,"タップ位置を表示", "hints");
+    const heading=document.createElement("div");heading.className="smallheading";heading.textContent="セーブデータ";body.append(heading);
+    const note=document.createElement("p");note.className="subtext";note.textContent="自動保存です。SafariとChromeなど別のブラウザ間ではデータは共有されません。ブラウザのサイトデータを削除すると進行状況も消える場合があります。";body.append(note);
+    const reset=document.createElement("button");reset.type="button";reset.className="action secondary wide";reset.textContent="進行状況をすべて初期化";
+    reset.addEventListener("click",()=>{
+      if(!confirm("親密度・コイン・ログボ・会話履歴・設定・誕生日をすべて初期化します。よろしいですか？"))return;
+      game=fresh();previous={};save();syncSettings();renderStats();switchImage("default");say("talk","……来たのか。まあ、好きにしてけよ。","HOME · GREETING");
+      closeSheet();toast("セーブデータを初期化しました");
+    });body.append(reset);
+  }
+  $("navSettings").addEventListener("click",renderSettings);
+  // ── ストーリーモード：本編／学パロ／短編 ──
+  const STORY_CATEGORIES={main:{name:"本編",eng:"MAIN STORY"},school:{name:"学パロ",eng:"SCHOOL AU"},short:{name:"短編",eng:"SHORT STORIES"}};
+  // 以前の stories.js の category: "romance" も学パロとして表示。
+  // id は保持するので、既読・途中保存・前話クリア条件は引き継げます。
+  const ALL_STORIES=(Array.isArray(window.REN_STORIES)?window.REN_STORIES:[])
+    .map(story=>story && story.category==="romance"?{...story,category:"school",episode:typeof story.episode==="string"?story.episode.replace(/^ROMANCE(?=\s|$)/i,"SCHOOL"):story.episode}:story);
+  let storyCategory="main",currentStory=null,currentSession=null,storyTimer=null,storyFullText="",storyTextDone=true;
+  function storyStatus(story){
+    if(level()<(story.unlockLevel||1))return `LV.${story.unlockLevel}で解放`;
+    if(story.requires && !game.storyCompleted[story.requires])return "前のお話を読むと解放";
+    return "";
+  }
+  function storySessionFresh(story){return {index:0,steps:JSON.parse(JSON.stringify(story.steps||[])),bonusXp:0,version:story.version||1};}
+  function renderStoryLibrary(category=storyCategory){
+    storyCategory=category;
+    openSheet("STORY","navStory");
+    const body=$("sheetBody");
+    const lead=document.createElement("p");lead.className="subtext";
+    lead.textContent="本編・学パロ・短編を選択できます。途中の続きと読了状況は自動保存されます。";
+    body.append(lead);
+    const tabs=document.createElement("div");tabs.className="story-tabs";
+    Object.entries(STORY_CATEGORIES).forEach(([id,c])=>{
+      const btn=document.createElement("button");btn.type="button";btn.className="story-tab"+(id===category?" selected":"");btn.textContent=c.name;
+      btn.addEventListener("click",()=>renderStoryLibrary(id));tabs.append(btn);
+    });
+    body.append(tabs);
+    const filtered=ALL_STORIES.filter(s=>s && s.category===category);
+    if(!filtered.length){
+      const p=document.createElement("p");p.className="subtext";
+      p.textContent=ALL_STORIES.length?"このカテゴリの物語は準備中です。":"随時更新中です";
+      body.append(p);return;
+    }
+    filtered.forEach(story=>{
+      const locked=storyStatus(story),completed=!!game.storyCompleted[story.id],progress=game.storySessions[story.id];
+      const card=document.createElement("div");card.className="story-card"+(locked?" locked":"");
+      const head=document.createElement("div");head.className="story-card-head";
+      const epi=document.createElement("span");epi.className="story-card-eyebrow";epi.textContent=story.episode||"STORY";
+      const stat=document.createElement("span");stat.className="story-status"+(completed?" done":"");
+      stat.textContent=locked?"LOCKED":completed?"読了済":progress?"つづきから":"NEW";
+      head.append(epi,stat);
+      const title=document.createElement("h3");title.textContent=playerText(story.title);
+      const desc=document.createElement("p");desc.textContent=playerText(story.description||"");
+      const row=document.createElement("div");row.className="row";
+      const info=document.createElement("small");info.className="muted";info.textContent=locked||`解放済 · 初回読了 ♡ +${story.rewardXp||0}`;
+      const button=document.createElement("button");button.type="button";button.className="action";button.disabled=!!locked;
+      button.textContent=locked?"未解放":progress?"つづきから":completed?"もう一度読む":"読む";
+      button.addEventListener("click",()=>openStory(story.id));row.append(info,button);
+      card.append(head,title,desc,row);body.append(card);
+    });
+    if(ALL_STORIES.some(item=>item.sample)) {
+      const notice=document.createElement("p");notice.className="subtext";
+      notice.style.marginTop="15px";notice.textContent="随時更新中です";
+      body.append(notice);
+    }
+  }
+  $("navStory").addEventListener("click",()=>renderStoryLibrary());
+  function stopStoryTyping(){if(storyTimer!==null){clearInterval(storyTimer);storyTimer=null;}}
+  function storyType(text){
+    storyFullText=playerText(text);storyTextDone=false;stopStoryTyping();
+    const field=$("storyText");field.textContent="";
+    if(!game.typing){field.textContent=storyFullText;storyTextDone=true;return;}
+    const chars=Array.from(storyFullText);let pos=0;
+    if(!chars.length){storyTextDone=true;return;}
+    storyTimer=setInterval(()=>{
+      pos=Math.min(pos+2,chars.length);field.textContent=chars.slice(0,pos).join("");
+      if(pos===chars.length){stopStoryTyping();storyTextDone=true;}
+    },26);
+  }
+  function finishStoryTyping(){
+    if(storyTextDone)return false;
+    stopStoryTyping();$("storyText").textContent=storyFullText;storyTextDone=true;return true;
+  }
+  function storeStorySession(){
+    if(currentStory && currentSession){game.storySessions[currentStory.id]=currentSession;save();}
+  }
+  function openStory(id){
+    const story=ALL_STORIES.find(item=>item.id===id);
+    if(!story || storyStatus(story))return;
+    currentStory=story;
+    const prev=game.storySessions[id];
+    currentSession=prev && prev.version===(story.version||1) && Array.isArray(prev.steps) && Number.isInteger(prev.index)
+      ? prev:storySessionFresh(story);
+    $("backdrop").hidden=true;markNav("navStory");
+    $("storyScreen").hidden=false;
+    $("storyCategory").textContent=STORY_CATEGORIES[story.category]?.eng||"STORY";
+    $("storyTitle").textContent=playerText(story.title);
+    renderStoryVisuals();
+    $("storyKicker").textContent=story.episode||"STORY";
+    homeVideo.pause(); // ストーリー読書中は動画再生を停止
+    storeStorySession();renderStoryScene();
+  }
+  // 画像の切り替えは stories.js で指定。省略時は既存の ren.jpg を表示します。
+  function allowedStoryImage(file){
+    return typeof file==="string" && /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp)$/i.test(file);
+  }
+  function renderStoryVisuals(){
+    if(!currentStory)return;
+    const scene=currentSession?.steps?.[currentSession.index] || {};
+    const background=allowedStoryImage(scene.background)?scene.background:
+      (allowedStoryImage(currentStory.background)?currentStory.background:"ren.jpg");
+    $("storyBackdrop").style.backgroundImage=`linear-gradient(180deg,#120a1977,#11091055 42%,#09060ec9 100%),url("${background}")`;
+    const chosen=Object.prototype.hasOwnProperty.call(scene,"sprite")?scene.sprite:
+      (Object.prototype.hasOwnProperty.call(currentStory,"sprite")?currentStory.sprite:"ren.jpg");
+    const figure=$("storyFigure"),sprite=$("storyStanding");
+    $("storyScreen").classList.toggle("one-image",chosen===null);
+    if(chosen===null){figure.hidden=true;return;}
+    const file=allowedStoryImage(chosen)?chosen:"ren.jpg";
+    figure.hidden=false;
+    sprite.classList.toggle("is-cutout",/\.(png|webp)$/i.test(file));
+    sprite.classList.toggle("is-narrating",scene.name==="地の文"||!scene.name);
+    if(sprite.getAttribute("src")!==file){sprite.setAttribute("src",file);}
+  }
+  function renderStoryScene(){
+    if(!currentSession||!currentStory)return;
+    const scene=currentSession.steps[currentSession.index];
+    if(!scene){completeStory();return;}
+    renderStoryVisuals();
+    $("storyWindow").scrollTop=0;
+    $("storyProgress").textContent=`${String(currentSession.index+1).padStart(2,"0")} / ${String(currentSession.steps.length).padStart(2,"0")}`;
+    $("storyChoices").replaceChildren();
+    const hasChoice=Array.isArray(scene.choices) && scene.choices.length>0;
+    $("storyChoices").hidden=!hasChoice;
+    $("storyNext").hidden=hasChoice;
+    if(hasChoice){
+      stopStoryTyping();storyTextDone=true;
+      $("storyName").textContent="CHOOSE";
+      $("storyName").classList.add("narration");
+      $("storyText").textContent="どう答えますか？";
+      scene.choices.forEach(choice=>{
+        const button=document.createElement("button");button.type="button";button.textContent=playerText(choice.label);
+        button.addEventListener("click",()=>{
+          if(!currentSession || !currentStory)return;
+          const insertion=Array.isArray(choice.steps)?JSON.parse(JSON.stringify(choice.steps)):[];
+          // 選択肢を選択後の本文に置換するので、ページ再開時にも分岐が残ります。
+          currentSession.steps.splice(currentSession.index,1,...insertion);
+          currentSession.bonusXp+=(Number(choice.bonusXp)||0);
+          storeStorySession();renderStoryScene();
+        });$("storyChoices").append(button);
+      });
+    }else{
+      $("storyName").textContent=scene.name==="地の文"?"NARRATION":playerText(scene.name||"NARRATION");
+      $("storyName").classList.toggle("narration",scene.name==="地の文"||!scene.name);
+      storyType(scene.text||"");
+      $("storyNext").textContent="次へ　›";
+    }
+  }
+  function nextStoryScene(){
+    if(!currentSession)return;
+    const scene=currentSession.steps[currentSession.index];
+    if(!scene || Array.isArray(scene.choices))return;
+    if(finishStoryTyping())return;
+    currentSession.index++;
+    storeStorySession();renderStoryScene();
+  }
+  function completeStory(){
+    if(!currentStory)return;
+    const story=currentStory;
+    const firstRead=!game.storyCompleted[story.id];
+    const bonus=firstRead?(story.rewardXp||0)+(currentSession?.bonusXp||0):0;
+    game.storyCompleted[story.id]=true;
+    delete game.storySessions[story.id];
+    save();
+    stopStoryTyping();currentStory=null;currentSession=null;
+    $("storyScreen").hidden=true;
+    if(bonus){addXp(bonus);toast(`「${playerText(story.title)}」読了！ 親密度 ♡ +${bonus}`);}
+    else toast(`「${playerText(story.title)}」を読み終えました`);
+    playHomeVideo();renderStoryLibrary(storyCategory);
+  }
+  function closeStory(){
+    stopStoryTyping();storeStorySession();currentStory=null;currentSession=null;
+    $("storyScreen").hidden=true;playHomeVideo();renderStoryLibrary(storyCategory);
+  }
+  $("storyClose").addEventListener("click",closeStory);
+  $("storyRestart").addEventListener("click",()=>{
+    if(!currentStory)return;
+    // 本文の改訂をしたときや話を最初から読みたいときのための操作。
+    if(!confirm("このお話を最初から読み直しますか？\n途中の選択肢はリセットされます。"))return;
+    currentSession=storySessionFresh(currentStory);storeStorySession();renderStoryScene();
+  });
+  $("storyNext").addEventListener("click",nextStoryScene);
+  $("storyWindow").addEventListener("click",event=>{
+    if(event.target.closest("button"))return;
+    if(!$("storyChoices").hidden)return;
+    nextStoryScene();
+  });
+  $("storyStanding").addEventListener("error",()=>{
+    if($("storyStanding").getAttribute("src")!=="ren.jpg"){
+      $("storyStanding").setAttribute("src","ren.jpg");
+      $("storyStanding").classList.remove("is-cutout");
+    }else{$("storyFigure").hidden=true;}
+  });
+  // ── ログインボーナス（日付が変わったら再度受取可能） ──
+  function loginAvailable(){return game.lastLogin!==today();}
+  function showLogin(){if(loginAvailable()){$("loginModal").hidden=false;}else toast("今日のログインボーナスは受け取り済みです");}
+  $("dailyBtn").addEventListener("click",showLogin);
+  $("claimLogin").addEventListener("click",()=>{
+    if(!loginAvailable()){$("loginModal").hidden=true;return;}
+    game.lastLogin=today();game.coins+=50;
+    const greeting="……今日も来たんだな。……ありがと。";
+    say("login",greeting,"DAILY · LOGIN");addXp(12);save();renderStats();
+    $("loginModal").hidden=true;toast("ログインボーナス ◈ +50 ／ ♡ +12");
+  });
+  $("closeLogin").addEventListener("click",()=>{$("loginModal").hidden=true;});
+  // 起動演出が終わったら、従来どおりログボや時間帯の挨拶を表示。
+  let gameStarting=false;
+  $("start").addEventListener("click",()=>{
+    if(gameStarting)return;
+    gameStarting=true;
+    $("start").disabled=true;
+    $("intro").classList.add("is-leaving");
+    const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(()=>{
+      $("intro").hidden=true;
+      playHomeVideo();
+      if(loginAvailable())showLogin();
+      else {
+        const hour=new Date().getHours();
+        if(hour>=5&&hour<11)drawLine("……おはよ。ちゃんと寝たか？");
+        else if(hour>=23||hour<5)drawLine("……こんな時間まで起きてんのか。無理すんなよ。");
+      }
+    },reducedMotion?0:700);
+  });
+  // 復帰時は再開、バックグラウンドでは電池節約のため停止。
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)homeVideo.pause();else playHomeVideo();
+  });
+  $("art").addEventListener("pointerdown",()=>{
+    if(game.imageId===MOTION.id && homeVideo.paused)playHomeVideo();
+  });
+  function updateClock(){ $("clock").textContent=new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"}); renderStats(); }
+  updateClock();setInterval(updateClock,60000);
+  (async function initializeGame(){
+    await loadTouchSettings();
+    syncSettings();switchImage(game.imageId);loadImageOptions();
+  })();
+</script>
+</body>
+</html>

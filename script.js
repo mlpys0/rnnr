@@ -420,54 +420,92 @@ const entryWarningButton =
   リロード時はもう一度出さない
 */
 
-const entryAccepted =
-  sessionStorage.getItem(
-    "rnnrEntryAccepted"
-  );
+// NOTICE を開き直すリンク。通常のセッション内入場は従来どおり。
+const entryURL = new URL(window.location.href);
+const reopenEntry = entryURL.searchParams.get("entry") === "1";
+if (reopenEntry) {
+  entryURL.searchParams.delete("entry");
+  history.replaceState(history.state, "", entryURL);
+}
+let entryAccepted = false;
+try { entryAccepted = sessionStorage.getItem("rnnrEntryAccepted") === "yes"; } catch (_) {}
 
-
-if (entryAccepted === "yes") {
-
-  entryWarning?.remove();
-
-} else {
-
-  document.body.style.overflow =
-    "hidden";
-
+if (entryWarning && entryAccepted && !reopenEntry) {
+  entryWarning.remove();
+} else if (entryWarning) {
+  document.body.style.overflow = "hidden";
 }
 
-
-/* ENTER */
-
-entryWarningButton?.addEventListener(
-  "click",
-  () => {
-
-    sessionStorage.setItem(
-      "rnnrEntryAccepted",
-      "yes"
-    );
-
-
-    entryWarning.classList.add(
-      "is-closing"
-    );
-
-
-    document.body.style.overflow =
-      "";
-
-
-    setTimeout(() => {
-
-      entryWarning.remove();
-
-    }, 1700);
-
+// ENTER: 通常クリックは表ページ、3秒間長押しはゲーム。
+if (entryWarningButton && entryWarning?.isConnected) {
+  const button = entryWarningButton;
+  let holdTimer = null, pointer = null, key = null;
+  let leaving = false, suppress = false;
+  const rememberEntry = () => {
+    try { sessionStorage.setItem("rnnrEntryAccepted", "yes"); } catch (_) {}
+  };
+  function cancelHold() {
+    clearTimeout(holdTimer); holdTimer = null;
+    pointer = null; key = null;
   }
-);
-
+  function enterGame() {
+    if (leaving) return;
+    leaving = true; cancelHold(); rememberEntry();
+    entryWarning.classList.add("game-launching");
+    const veil = document.createElement("div");
+    veil.className = "game-launch-veil";
+    veil.setAttribute("role", "status");
+    veil.textContent = "PRIVATE ROOM — OPENING";
+    entryWarning.append(veil);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => window.location.assign("./game/"), reduced ? 0 : 950);
+  }
+  function beginHold() {
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(enterGame, 3000);
+  }
+  button.addEventListener("pointerdown", event => {
+    if (leaving || !event.isPrimary || event.button !== 0) return;
+    cancelHold(); suppress = false;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    try { button.setPointerCapture(event.pointerId); } catch (_) {}
+    beginHold();
+  });
+  button.addEventListener("pointermove", event => {
+    if (pointer && pointer.id === event.pointerId && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>12) {
+      suppress = true; cancelHold();
+    }
+  });
+  button.addEventListener("pointerup", cancelHold);
+  button.addEventListener("pointercancel", () => { suppress = true; cancelHold(); });
+  button.addEventListener("lostpointercapture", cancelHold);
+  button.addEventListener("contextmenu", event => event.preventDefault());
+  button.addEventListener("keydown", event => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    if (leaving || event.repeat || key) return;
+    cancelHold(); suppress = false; key = event.key; beginHold();
+  });
+  button.addEventListener("keyup", event => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    if (key !== event.key) return;
+    cancelHold(); if (!leaving) button.click();
+  });
+  button.addEventListener("blur", cancelHold);
+  window.addEventListener("blur", cancelHold);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelHold(); });
+  button.addEventListener("click", event => {
+    if (leaving || suppress) { event.preventDefault(); suppress = false; return; }
+    leaving = true; cancelHold(); rememberEntry();
+    entryWarning.classList.add("is-closing");
+    document.body.style.overflow = "";
+    setTimeout(() => entryWarning.remove(), 1700);
+  });
+}
+window.addEventListener("pageshow", event => {
+  if (event.persisted && entryWarning?.classList.contains("game-launching")) window.location.reload();
+});
 
 /* =========================================
    OUR STORIES / TWO TIMELINES
