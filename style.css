@@ -3276,17 +3276,3 @@ a {
   .story-time-veil { transition: none; }
   .story-record-button, .story-future-key span { transition: none; }
 }
-
-
-/* REN PRIVATE ROOM / hidden entrance */
-#entry-warning-button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.game-notice-return { margin-left: 8px; }
-.entry-warning.game-launching { pointer-events: none; }
-.game-launch-veil {
-  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
-  background: #100c11; color: #c49aa6; font: 400 .67rem/1.8 var(--font-en);
-  letter-spacing: .26em; text-align: center; padding: 24px;
-  animation: rnnrGameLaunch .75s ease both;
-}
-@keyframes rnnrGameLaunch { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .game-launch-veil { animation: none; } }
