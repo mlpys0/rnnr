@@ -396,9 +396,86 @@ function addStoryEditorGroups(groups,doc){
  }
 }
 
+
+/* Selected reference images, independent of the original image galleries. */
+const detailKinds=[['me','ME DETAILS','夢主詳細'],['him','HIM DETAILS','蓮詳細'],['us','COUPLE DETAILS','カプ詳細']];
+const detailStyle=`
+#featured-details { margin:42px 0 60px; scroll-margin-top:75px; }
+#featured-details[hidden],#featured-details .featured-detail[hidden]{display:none!important}
+#featured-details .featured-heading { margin:0 0 22px;text-align:center; }
+#featured-details .featured-heading h2 { margin:0;color:#d9cbd1;font:400 1.35rem var(--font-en,Georgia,serif);letter-spacing:.2em; }
+#featured-details .featured-heading p { color:#96888f;font:400 .72rem var(--font-jp,serif);letter-spacing:.12em;margin:8px 0; }
+#featured-details .featured-detail { margin:20px 0;padding:18px;background:linear-gradient(145deg,rgba(42,37,43,.96),rgba(26,23,28,.96));border:1px solid rgba(160,125,139,.18);border-radius:14px; }
+#featured-details .featured-detail[data-detail-kind="me"] {border-left:2px solid #96969f}
+#featured-details .featured-detail[data-detail-kind="him"] {border-left:2px solid #94192b}
+#featured-details .featured-detail[data-detail-kind="us"] {border-left:2px solid #8d5261}
+#featured-details .featured-detail h3 {margin:0 0 5px;font:400 .84rem var(--font-en,Georgia,serif);letter-spacing:.16em;color:#dbcdd3;text-align:center;}
+#featured-details .featured-detail p {margin:0 0 14px;font:400 .74rem var(--font-jp,serif);color:#a99ca2;text-align:center;}
+#featured-details .featured-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+#featured-details .featured-grid a {display:block;min-width:0;}
+#featured-details .featured-grid a:only-child {grid-column:1/-1;}
+#featured-details .featured-grid img {display:block;width:100%;height:auto;object-fit:contain;border-radius:8px;border:1px solid rgba(180,155,165,.14);}
+@media(max-width:600px){#featured-details{margin:32px 0 46px;}#featured-details .featured-detail{padding:12px;}#featured-details .featured-grid{gap:7px;} }
+`;
+function ensureDetails(doc){
+ let root=doc.getElementById('featured-details');if(root)return root;
+ const anchor=doc.getElementById('about-me');if(!anchor||!anchor.parentElement)throw new Error('ABOUT MEの位置が見つかりません。');
+ root=doc.createElement('section');root.id='featured-details';root.hidden=true;
+ const heading=doc.createElement('div');heading.className='featured-heading';heading.innerHTML='<h2>DETAILS</h2><p>人物・関係性の資料</p>';root.append(heading);
+ for(const [key,en,ja] of detailKinds){
+  const section=doc.createElement('section');section.className='featured-detail';section.dataset.detailKind=key;section.hidden=true;
+  const h=doc.createElement('h3');h.textContent=en;const p=doc.createElement('p');p.textContent=ja;const grid=doc.createElement('div');grid.className='featured-grid';section.append(h,p,grid);root.append(section);
+ }
+ anchor.before(root);
+ if(!doc.getElementById('featured-details-style')){const style=doc.createElement('style');style.id='featured-details-style';style.textContent=detailStyle;doc.head.append(style);}
+ return root;
+}
+function updateDetailsVisibility(root){
+ for(const section of root.querySelectorAll('.featured-detail'))section.hidden=!section.querySelector('.featured-grid img');
+ root.hidden=!root.querySelector('.featured-grid img');
+}
+function addDetailImage(doc,key,path,alt='詳細画像'){
+ if(githubBusy)return;
+ if(state.mode!=='main'||state.docs.main!==doc)throw new Error('表ページを開き直してから追加してください。');
+ if(!path||!String(path).trim())throw new Error('画像を選択してください。');
+ const root=ensureDetails(doc);const grid=root.querySelector(`[data-detail-kind="${key}"] .featured-grid`);
+ const a=doc.createElement('a');a.className='lightbox-trigger';a.dataset.group='featured-'+key;a.setAttribute('href',path);
+ const img=doc.createElement('img');img.setAttribute('src',path);img.alt=alt;img.loading='lazy';a.append(img);grid.append(a);
+ updateDetailsVisibility(root);markDirty();render();toast('冒頭の詳細画像に追加しました。保存すると公開ページに反映されます。');
+}
+function detailPicker(doc,key){
+ const fields=el('div','field');fields.append(el('p','hint','既存の画像から選ぶか、新しい詳細画像をアップロードできます。元のギャラリーは変更しません。'));
+ const sources=[...doc.querySelectorAll('main .lightbox-trigger img')].filter(i=>!i.closest('#featured-details')&&i.getAttribute('src'));
+ const unique=[...new Map(sources.map(i=>[i.getAttribute('src'),i])).values()];
+ const select=el('select');select.setAttribute('aria-label','冒頭に追加する画像');select.style.cssText='display:block;width:100%;padding:10px;background:#181619;color:#f1e9eb;border:1px solid #55434a;border-radius:8px;font-size:16px;';
+ const empty=el('option','','既存の画像を選択');empty.value='';select.append(empty);
+ unique.forEach((img,i)=>{const path=img.getAttribute('src');const opt=el('option','',`${i+1}. ${img.getAttribute('alt')||'画像'} — ${path.split('/').pop()}`);opt.value=String(i);select.append(opt)});
+ const thumb=el('img','thumb');thumb.alt='選択した画像のプレビュー';thumb.hidden=true;
+ const add=el('button','pill small','選んだ画像を追加');add.type='button';add.disabled=true;
+ select.addEventListener('change',()=>{const img=select.value===''?null:unique[Number(select.value)];add.disabled=!img;thumb.hidden=!img;if(img)thumb.src=new URL(img.getAttribute('src'),BASE).href;else thumb.removeAttribute('src')});
+ add.addEventListener('click',()=>{const img=select.value===''?null:unique[Number(select.value)];if(img)try{addDetailImage(doc,key,img.getAttribute('src'),img.getAttribute('alt')||'詳細画像')}catch(e){toast(e.message)}});
+ const upload=el('button','pill small secondary','新しい詳細画像をアップロード');upload.type='button';upload.disabled=!githubToken;
+ upload.addEventListener('click',()=>{const picker=el('input');picker.type='file';picker.accept='image/png,image/jpeg,image/gif,image/webp';picker.addEventListener('change',async()=>{const file=picker.files?.[0];if(!file)return;upload.disabled=true;try{const path=await uploadGithubImage(file);if(path)addDetailImage(doc,key,path);}catch(e){toast('追加できません：'+e.message)}finally{upload.disabled=!githubToken}},{once:true});picker.click()});
+ const row=el('div','footer-actions');row.append(add,upload);fields.append(select,thumb,row);return fields;
+}
+function addDetailGroups(groups,doc){
+ for(const [key,en,ja] of detailKinds){
+  const g=group('featured-'+key,`冒頭 / ${ja}`);
+  item(g,'画像を選ぶ',()=>entry('冒頭に載せる画像',[detailPicker(doc,key)]));
+  const root=doc.getElementById('featured-details'), section=root?.querySelector(`[data-detail-kind="${key}"]`);
+  if(section){
+   item(g,'見出し',()=>entry('詳細セクションの見出し',[fieldText('英語見出し',section.querySelector('h3')),fieldText('日本語見出し',section.querySelector('p'))]));
+   const selector=`#featured-details [data-detail-kind="${key}"] .featured-grid img`;
+   [...doc.querySelectorAll(selector)].forEach((img,i)=>item(g,`画像 ${i+1}`,()=>entry(`画像 ${i+1}`,[imageOrderControls(img,selector),imgEditor(img),fieldText('代替テキスト（alt）',img,'alt')],{remove(){imageOuter(img).remove();updateDetailsVisibility(root)}})));
+  }
+  groups.push(g);
+ }
+}
+
 function buildMain(doc){const groups=[];
  const cover=group('cover','TOP / 注意書き');item(cover,'トップの文字',()=>entry('タイトル・サブタイトル',[fieldText('サイトタイトル',doc.querySelector('.hero-title h1')),fieldText('サブタイトル',doc.querySelector('.hero-title .subtitle'))]));
  for(const [sel,label] of [['.entry-warning-text','入場時の注意書き'],['.hero .note p','トップの注意書き'],['.hero-record','トップの紹介欄']]){const n=doc.querySelector(sel);if(n)item(cover,label,()=>entry(label,[fieldRich('本文',n)]))}groups.push(cover);
+ addDetailGroups(groups,doc);
  const catGroups=[['me','ABOUT ME','.card.her'],['him','ABOUT HIM','.card.him'],['us','ABOUT US','.card.relationship:not(.about-us-images-card):not(.story-shell)']];
  for(const [id,label,sel] of catGroups){const cards=[...doc.querySelectorAll(sel)];const g=group(id,label);cards.forEach((card,i)=>item(g,card.querySelector('h2')?.textContent.trim()||`カード ${i+1}`,()=>{const h=card.querySelector('h2');const blocks=[...card.querySelectorAll('.profile, .text-block, :scope > p')];return entry(`カード ${i+1}`,[fieldText('見出し',h),...blocks.map((b,j)=>fieldRich(`本文 ${j+1}`,b))])}));if(cards.length)groups.push(g)}
  addStoryEditorGroups(groups,doc);
