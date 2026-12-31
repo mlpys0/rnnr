@@ -81,6 +81,7 @@
         <button type="button" class="pill secondary" id="githubUploadBtn" disabled>画像をアップロード</button>
         <input type="file" class="file-input" id="githubImageInput" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
       </div>
+      <p class="github-help">修正版：名前を保護して保存します。変更がなくても再保存できます。表ページ・隠しページをそれぞれ読み込み、保存すると、旧版で保存した名前を再保護できます。</p>
       <p class="github-help">保存先：<code>mlpys0/rnnr</code> の <code>main</code> ブランチ。HTMLは更新前に最新版と照合して上書き事故を防ぎます。画像は <code>images/ファイル名</code> に直接保存されます。反映に少し時間がかかる場合があります。</p>
     </div>
     <div class="bar"></div>
@@ -176,14 +177,14 @@ const state = {mode:'main', docs:{main:null,secret:null}, dirty:{main:false,secr
 const titleMap = {main:'表ページ',secret:'隠しページ'};
 let currentGroups=[];
 let toastTimeout;
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),3300)}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),/できません|失敗|中止|違います/.test(msg)?12000:3300)}
 function setMode(mode){state.mode=mode;for(const [id,m] of [['mainTab','main'],['secretTab','secret']]){const b=$(id);b.classList.toggle('active',m===mode);b.setAttribute('aria-selected',String(m===mode))}render()}
 function setLoaded(doc,mode,name,sha=null){state.docs[mode]=doc;state.names[mode]=name|| (mode==='main'?'index.html':'secret.html');state.sha[mode]=sha;state.dirty[mode]=false;state.active[mode]='cover';render();toast(`${titleMap[mode]}を読み込みました${sha?'（GitHub最新版）':'（ローカル／公開版）'}`)}
 function parseHtml(html){const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.documentElement || !doc.body)throw new Error('HTMLを読み込めませんでした');return doc}
 function serialize(doc){return '<!DOCTYPE html>\n'+doc.documentElement.outerHTML+'\n'}
 function download(content,name,type){const blob=new Blob([content],{type});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
 function markDirty(){state.dirty[state.mode]=true;updateStatus()}
-function updateStatus(){const m=state.mode,loaded=!!state.docs[m],dirty=state.dirty[m];$('statusDot').className='dot'+(loaded?(dirty?' dirty':' ready'):'');$('statusText').textContent=loaded?`${state.names[m]} 読み込み済み${state.sha[m]?'（GitHub版）':'（GitHub未照合）'}${dirty?' ・ 未公開の変更あり':''}`:`${titleMap[m]}は未読み込みです。`;for(const id of ['exportBtn','previewBtn'])$(id).disabled=!loaded;$('githubSaveBtn').disabled=!githubToken||!loaded||!dirty||!state.sha[m]||githubBusy;$('githubUploadBtn').disabled=!githubToken||githubBusy;$('githubConnectBtn').disabled=githubBusy;$('githubDisconnectBtn').disabled=!githubToken||githubBusy;}
+function updateStatus(){const m=state.mode,loaded=!!state.docs[m],dirty=state.dirty[m];$('statusDot').className='dot'+(loaded?(dirty?' dirty':' ready'):'');$('statusText').textContent=loaded?`${state.names[m]} 読み込み済み${state.sha[m]?'（GitHub版）':'（GitHub未照合）'}${dirty?' ・ 未公開の変更あり':''}`:`${titleMap[m]}は未読み込みです。`;for(const id of ['exportBtn','previewBtn'])$(id).disabled=!loaded;$('githubSaveBtn').disabled=!githubToken||!loaded||!state.sha[m]||!privateNames||githubBusy;$('githubUploadBtn').disabled=!githubToken||githubBusy;$('githubConnectBtn').disabled=githubBusy;$('githubDisconnectBtn').disabled=!githubToken||githubBusy;}
 async function loadLive(){
  const mode=state.mode, file=mode==='main'?'index.html':'secret.html';
  if(state.docs[mode]&&state.dirty[mode]&&!confirm('編集中の内容が失われます。GitHub最新版を読み直しますか？'))return;
@@ -436,13 +437,13 @@ function disconnectGithub(){githubToken='';$('githubTokenInput').value='';$('git
 async function saveGithub(){
  const mode=state.mode,file=state.names[mode],doc=state.docs[mode];
  if(!githubToken||!doc||!state.sha[mode]){toast('接続し、必ずGitHub最新版を読み込んでから編集してください');return}
- if(!state.dirty[mode]){toast('未公開の変更がありません');return}
  if(!confirm(`${file} の変更をGitHubの main ブランチに保存し、公開しますか？`))return;
  githubBusy=true;updateStatus();$('githubSaveBtn').textContent='保存中…';
  try{
    const remote=await getGithubFile(file,githubToken);
    if(remote.sha!==state.sha[mode])throw new Error('ほかの端末やGitHub上で更新されています。上書きせず停止しました。バックアップを取り、最新版を読み直してください');
-   const snapshot=serialize(doc);
+   const draftSnapshot=serialize(doc);
+   const snapshot=serializePublic(doc);
    const data=await putGithubFile(file,new TextEncoder().encode(snapshot),`Update ${file} via rnnr editor`,remote.sha);
    state.sha[mode]=data.content.sha;
    state.dirty[mode]=serialize(state.docs[mode])!==draftSnapshot;
