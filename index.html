@@ -28,7 +28,24 @@
 <meta name="twitter:image" content="https://mlpys0.github.io/rnnr/images/ogp.png">
 
   <link rel="stylesheet" href="./style.css?v=15">
-</head>
+<style id="featured-details-style">
+#featured-details { margin:42px 0 60px; scroll-margin-top:75px; }
+#featured-details[hidden],#featured-details .featured-detail[hidden]{display:none!important}
+#featured-details .featured-heading { margin:0 0 22px;text-align:center; }
+#featured-details .featured-heading h2 { margin:0;color:#d9cbd1;font:400 1.35rem var(--font-en,Georgia,serif);letter-spacing:.2em; }
+#featured-details .featured-heading p { color:#96888f;font:400 .72rem var(--font-jp,serif);letter-spacing:.12em;margin:8px 0; }
+#featured-details .featured-detail { margin:20px 0;padding:18px;background:linear-gradient(145deg,rgba(42,37,43,.96),rgba(26,23,28,.96));border:1px solid rgba(160,125,139,.18);border-radius:14px; }
+#featured-details .featured-detail[data-detail-kind="me"] {border-left:2px solid #96969f}
+#featured-details .featured-detail[data-detail-kind="him"] {border-left:2px solid #94192b}
+#featured-details .featured-detail[data-detail-kind="us"] {border-left:2px solid #8d5261}
+#featured-details .featured-detail h3 {margin:0 0 5px;font:400 .84rem var(--font-en,Georgia,serif);letter-spacing:.16em;color:#dbcdd3;text-align:center;}
+#featured-details .featured-detail p {margin:0 0 14px;font:400 .74rem var(--font-jp,serif);color:#a99ca2;text-align:center;}
+#featured-details .featured-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+#featured-details .featured-grid a {display:block;min-width:0;}
+#featured-details .featured-grid a:only-child {grid-column:1/-1;}
+#featured-details .featured-grid img {display:block;width:100%;height:auto;object-fit:contain;border-radius:8px;border:1px solid rgba(180,155,165,.14);}
+@media(max-width:600px){#featured-details{margin:32px 0 46px;}#featured-details .featured-detail{padding:12px;}#featured-details .featured-grid{gap:7px;} }
+</style></head>
 
 <body>
 
@@ -141,7 +158,7 @@
        ABOUT ME / 夢主
   ========================== -->
 
-  <div class="chapter-title chapter-me" id="about-me">
+  <section id="featured-details"><div class="featured-heading"><h2>DETAILS</h2><p>人物・関係性の資料</p></div><section class="featured-detail" data-detail-kind="me"><h3>ME DETAILS</h3><p>夢主詳細</p><div class="featured-grid"><a class="lightbox-trigger" data-group="featured-me" href="images/IMG_1180.jpeg"><img src="images/IMG_1180.jpeg" alt="New Illustration 10" loading="lazy"></a></div></section><section class="featured-detail" data-detail-kind="him"><h3>HIM DETAILS</h3><p>御相手様詳細</p><div class="featured-grid"><a class="lightbox-trigger" data-group="featured-him" href="images/IMG_1181.jpeg"><img src="images/IMG_1181.jpeg" alt="New Illustration 10" loading="lazy"></a></div></section><section class="featured-detail" data-detail-kind="us"><h3>COUPLE DETAILS</h3><p>カプ詳細</p><div class="featured-grid"><a class="lightbox-trigger" data-group="featured-us" href="images/IMG_1178.jpeg"><img src="images/IMG_1178.jpeg" alt="New Illustration 5" loading="lazy"></a></div></section></section><div class="chapter-title chapter-me" id="about-me">
   <span class="chapter-number">01</span>
   <h2>ABOUT ME</h2>
   <p>⟦N10⟧</p>
@@ -776,7 +793,7 @@
       </a>
     </figure>
 
-    <figure class="gallery-item">
+    <figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/IMG_0928.png"><img src="images/IMG_0928.png" alt="New Illustration 11" loading="lazy"></a></figure><figure class="gallery-item">
       <a href="images/20260813.png" class="lightbox-trigger" data-group="gallery">
         <img src="images/20260813.png" alt="Illustration 04" loading="lazy">
       </a>
@@ -792,7 +809,7 @@
 
     
 
-  <figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/A64FABEB-D2BE-4744-BE2A-58607D6EC53C.jpeg"><img src="images/A64FABEB-D2BE-4744-BE2A-58607D6EC53C.jpeg" alt="New Illustration 11" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/120ED2CB-B077-41D6-955F-BD7088EEAD6D.jpeg"><img src="images/120ED2CB-B077-41D6-955F-BD7088EEAD6D.jpeg" alt="New Illustration 6" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/IMG_9908.jpeg"><img src="images/IMG_9908.jpeg" alt="New Illustration 7" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/8DDC5D1F-8776-4C55-A74A-C9ECF53862B2.png"><img src="images/8DDC5D1F-8776-4C55-A74A-C9ECF53862B2.png" alt="New Illustration 8" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/A057E548-424C-4C46-8714-952A1BBD5690.png"><img src="images/A057E548-424C-4C46-8714-952A1BBD5690.png" alt="New Illustration 10" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/IMG_0568.jpeg"><img src="images/IMG_0568.jpeg" alt="New Illustration 12" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/IMG_0928.png"><img src="images/IMG_0928.png" alt="New Illustration 11" loading="lazy"></a></figure></div>
+  <figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/A64FABEB-D2BE-4744-BE2A-58607D6EC53C.jpeg"><img src="images/A64FABEB-D2BE-4744-BE2A-58607D6EC53C.jpeg" alt="New Illustration 11" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/120ED2CB-B077-41D6-955F-BD7088EEAD6D.jpeg"><img src="images/120ED2CB-B077-41D6-955F-BD7088EEAD6D.jpeg" alt="New Illustration 6" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/IMG_9908.jpeg"><img src="images/IMG_9908.jpeg" alt="New Illustration 7" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/8DDC5D1F-8776-4C55-A74A-C9ECF53862B2.png"><img src="images/8DDC5D1F-8776-4C55-A74A-C9ECF53862B2.png" alt="New Illustration 8" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/A057E548-424C-4C46-8714-952A1BBD5690.png"><img src="images/A057E548-424C-4C46-8714-952A1BBD5690.png" alt="New Illustration 10" loading="lazy"></a></figure><figure class="gallery-item"><a class="lightbox-trigger" data-group="gallery" href="images/IMG_0568.jpeg"><img src="images/IMG_0568.jpeg" alt="New Illustration 12" loading="lazy"></a></figure></div>
 
 </section>
 
@@ -924,6 +941,7 @@
 
 
 <script src="./identity.js?v=2"></script>
+
 
 
 
