@@ -47,6 +47,12 @@
 .rich-editor:empty:before{content:'ここをタップして文章を入力';color:#7e727a}
 .rich-editor span[style]{box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(max-width:700px){.rich-toolbar{gap:6px;padding:8px 6px}.rich-color{width:26px;height:26px}.rich-size select{min-width:76px}.rich-help{font-size:10px}}
+
+/* Gallery ordering — keep original image/link nodes intact. */
+.image-order{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 12px;padding:9px;background:#201b20;border:1px solid #554049;border-radius:10px}
+.image-order-label{font-size:11px;color:var(--muted);margin-right:3px}
+.image-order button,.image-order select{min-height:36px;font:inherit;font-size:13px;color:var(--text);border:1px solid #68525b;border-radius:8px;background:#302831;padding:5px 10px}
+.image-order select{font-size:16px;max-width:125px}.image-order button:disabled{opacity:.35}.image-order button:focus-visible,.image-order select:focus-visible{outline:2px solid var(--soft);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -108,7 +114,7 @@
   <section class="help">
     <h2>使い方・注意事項</h2>
     <p>① GitHubに接続 → ② 表／裏を選んで「公開中のページを読み込む」 → ③ 編集 → ④ 「GitHubに保存して公開」で完了。トークンを使いたくないときは、従来どおりHTML書き出しも可能です。</p>
-    <p>文章の太字や改行はそのまま保存できます。画像は「画像をアップロード」、または各画像欄の「この画像をアップロード」からGitHubへ送れます。画像変更後はHTMLも保存してください。</p>
+    <p>文章の太字や改行はそのまま保存できます。画像の順番は「↑ 上へ」「↓ 下へ」または移動先の番号で変更できます。画像は「画像をアップロード」、または各画像欄の「この画像をアップロード」からGitHubへ送れます。画像変更後はHTMLも保存してください。</p>
     <p>編集ツール単体は書き込み権限を持ちません。あなたが限定トークンで接続した場合のみ更新できます。<strong>トークンは誰にも送らず、コード・GitHubリポジトリ・チャットへ書かないでください。</strong>秘密ページのHTMLは公開リポジトリの閲覧者に読めるため、年齢確認はアクセス制限にはなりません。</p>
     <p>GitHubへ保存済みのHTMLは、別の端末で「公開中のページを読み込む」を押すと取得できます。編集中の未公開データは自動同期しません。途中で切り替えるときはバックアップをご利用ください。</p>
   </section>
@@ -318,8 +324,34 @@ upload.addEventListener('click',()=>{
  },{once:true});picker.click();
 });
 inputWrap.append(upload);box.append(inputWrap);return box}
-function imageEntry(img,index){const a=img.closest('a');return entry(`画像 ${index+1}`,[imgEditor(img),fieldText('代替テキスト（alt）',img,'alt')],{remove(){const outer=img.closest('figure.gallery-item')||a||img;outer.remove()}})}
-function pushImages(groups,id,label,selector,addTargetSelector){const doc=state.docs[state.mode];const images=[...doc.querySelectorAll(selector)];const container=doc.querySelector(addTargetSelector);if(!images.length&&!container)return;const g=group(id,label,container?()=>addImage(container):null);images.forEach((image,i)=>item(g,`画像 ${i+1}`,()=>imageEntry(image,i)));groups.push(g)}
+function imageOuter(img){return img.closest('figure.gallery-item')||img.closest('a')||img}
+function imageOrderControls(img, selector){
+ const node=imageOuter(img), parent=node.parentElement;
+ const siblings=()=>[...new Set([...parent.querySelectorAll(selector)].map(imageOuter))].filter(n=>n.parentElement===parent);
+ const ordered=siblings(), index=ordered.indexOf(node), count=ordered.length;
+ const bar=el('div','image-order');
+ bar.append(el('span','image-order-label',`表示順 ${index+1} / ${count}`));
+ function move(to){
+   if(githubBusy)return;
+   const nodes=siblings(), from=nodes.indexOf(node);
+   if(from<0||!Number.isInteger(to)||to<0||to>=nodes.length||from===to)return;
+   const target=nodes[to];
+   if(to<from)parent.insertBefore(node,target);else parent.insertBefore(node,target.nextSibling);
+   markDirty();render();
+   const current=document.querySelectorAll('#mainArea .image-order')[to];
+   if(current){current.scrollIntoView({block:'nearest'});current.querySelector('select')?.focus({preventScroll:true});}
+   toast(`画像を ${to+1} 番目へ移動しました。保存すると公開ページに反映されます。`);
+ }
+ for(const [label,delta] of [['↑ 上へ',-1],['↓ 下へ',1]]){
+   const b=el('button','',label);b.type='button';b.disabled=index+delta<0||index+delta>=count;b.addEventListener('click',()=>move(index+delta));bar.append(b);
+ }
+ const select=el('select');select.setAttribute('aria-label','画像の移動先');select.disabled=count<2;
+ for(let i=0;i<count;i++){const opt=el('option','',`${i+1} 番目`);opt.value=String(i);select.append(opt)}
+ select.value=String(index);select.addEventListener('change',()=>move(Number(select.value)));bar.append(select);
+ return bar;
+}
+function imageEntry(img,index,selector){return entry(`画像 ${index+1}`,[imageOrderControls(img,selector),imgEditor(img),fieldText('代替テキスト（alt）',img,'alt')],{remove(){imageOuter(img).remove()}})}
+function pushImages(groups,id,label,selector,addTargetSelector){const doc=state.docs[state.mode];const images=[...doc.querySelectorAll(selector)];const container=doc.querySelector(addTargetSelector);if(!images.length&&!container)return;const g=group(id,label,container?()=>addImage(container):null);images.forEach((image,i)=>item(g,`画像 ${i+1}`,()=>imageEntry(image,i,selector)));groups.push(g)}
 function addImage(container){const doc=state.docs[state.mode];const n=[...container.querySelectorAll('img')].length+1;const path=`images/new-${n}.PNG`;const a=doc.createElement('a');a.className='lightbox-trigger';a.setAttribute('data-group',container.classList.contains('character-preview')?(container.querySelector('a')?.dataset.group||'extra'):container.classList.contains('special-gallery')?'special':container.classList.contains('gallery')?'gallery':container.classList.contains('about-us-images')?'about-us':'extra');a.href=path;const img=doc.createElement('img');img.src=path;img.alt=`New Illustration ${n}`;img.setAttribute('loading','lazy');a.append(img);if(container.classList.contains('gallery')){const figure=doc.createElement('figure');figure.className='gallery-item';figure.append(a);container.append(figure)}else container.append(a);markDirty();render();toast('画像欄を追加しました。パスを変更し、画像もGitHubへアップロードしてください。')}
 function addSong(groupNode){const doc=state.docs[state.mode];const sample=groupNode.querySelector('.song-item:last-of-type')||groupNode.querySelector('.song-item');let n;if(sample){n=sample.cloneNode(true)}else{n=doc.createElement('div');n.className='song-item';n.innerHTML='<a class="song-title" href="#" target="_blank" rel="noopener noreferrer">新しい曲</a><p class="song-artist">アーティスト</p><p class="song-note"></p>'}const title=n.querySelector('.song-title');if(title){title.textContent='新しい曲';title.href='#'}const artist=n.querySelector('.song-artist');if(artist)artist.textContent='アーティスト';const note=n.querySelector('.song-note');if(note)note.textContent='';groupNode.append(n);markDirty();render();toast('曲を追加しました')}
 
